@@ -38,6 +38,11 @@ Experimental humanoid robotics research. Factory routines do not validate untest
 
 ## Simulation-only testing
 
+For future supervised physical trials and passive capture, see the
+[physical testing and log archive runbook](docs/PHYSICAL_TESTING.md).
+It includes one-trial commands, failed-trial log preservation and a read-only
+backup script. No physical trial has validated that workflow.
+
 In WSL, from `tools/sim2real/`:
 
 ```bash

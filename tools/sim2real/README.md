@@ -72,6 +72,11 @@ position ranges require verified sensor/frame provenance.
 
 ## Optional physical workflow (not exercised in this review)
 
+For commands that save all telemetry, controller console output and aborted-run
+artifacts, see the [physical testing runbook](../../docs/PHYSICAL_TESTING.md).
+`run_physical_trial.sh` starts one supervised trial without simulating first;
+`archive_robot_logs.sh` only retrieves existing logs and never invokes a controller.
+
 `--robot` can invoke an external controller and must only be used for a separately
 reviewed, supervised trial. Both typed confirmations remain: ROBOT in the wrapper,
 ARM in the external controller. Whitelist membership is not deployment clearance.

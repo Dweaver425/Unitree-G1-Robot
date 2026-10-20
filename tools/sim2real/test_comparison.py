@@ -145,6 +145,14 @@ class ComparisonTests(unittest.TestCase):
         env["SIM_FIXTURE"] = str(self.source)
         sim = run("fixture", "--root", str(self.root), "--seconds", "2")
         self.assertEqual(sim.returncode, 0, sim.stderr)
+        cancelled = subprocess.run(
+            ["bash", str(suite / "run_physical_trial.sh"), "J_Dance2_Salsa"],
+            input="NO\n", env=env, capture_output=True, text=True, timeout=10)
+        self.assertEqual(cancelled.returncode, 0, cancelled.stderr)
+        invalid = subprocess.run(
+            ["bash", str(suite / "run_physical_trial.sh"), "../bad"],
+            env=env, capture_output=True, text=True, timeout=10)
+        self.assertEqual(invalid.returncode, 2)
         self.assertFalse(marker.exists(), "offline modes attempted network access")
 
 

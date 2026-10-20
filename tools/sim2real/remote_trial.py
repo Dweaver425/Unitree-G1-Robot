@@ -14,6 +14,8 @@ import signal
 import subprocess
 import sys
 import time
+import threading
+import hashlib
 
 WHITELIST = {"J_Dance2_Salsa", "J_Dance7_Party", "J_Dance11_Gnarly", "J_Dance21_Blunt"}
 
@@ -52,7 +54,27 @@ def main():
             parser.error("another suite trial is running")
         before = set((root / "logs").glob("dance_*.csv"))
         logger = controller = None
-        status = {"dance": args.dance, "controller_exit": None, "complete": False}
+        status = {"dance": args.dance, "seconds_requested": args.seconds,
+                  "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                  "controller_exit": None, "complete": False, "csv_saved": False,
+                  "python": sys.version, "input_sha256": {}}
+        for source in [root / "run_g1_moves.py", root / "g1_dance_logger.py",
+                       root / "policies" / args.dance / f"{args.dance}_policy.onnx",
+                       root / "policies" / args.dance / f"{args.dance}.npz"]:
+            if source.is_file():
+                status["input_sha256"][str(source.relative_to(root))] = hashlib.sha256(source.read_bytes()).hexdigest()
+        console_thread = None
+        console_log = (args.out / "controller.out").open("w", encoding="utf-8")
+
+        def copy_console(stream):
+            while True:
+                text = stream.read(1)
+                if not text:
+                    break
+                console_log.write(text)
+                console_log.flush()
+                sys.stdout.write(text)
+                sys.stdout.flush()
 
         def interrupted(signum, _frame):
             raise KeyboardInterrupt(f"signal {signum}")
@@ -76,9 +98,12 @@ def main():
                 else:
                     raise RuntimeError("logger did not become ready")
                 controller = subprocess.Popen(
-                    [sys.executable, "run_g1_moves.py", "--dance", args.dance,
+                    [sys.executable, "-u", "run_g1_moves.py", "--dance", args.dance,
                      "--arm", "--seconds", str(args.seconds)], cwd=root,
+                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                 )
+                console_thread = threading.Thread(target=copy_console, args=(controller.stdout,), daemon=True)
+                console_thread.start()
                 deadline = time.monotonic() + args.seconds + 300
                 while controller.poll() is None:
                     if logger.poll() is not None:
@@ -94,12 +119,8 @@ def main():
                 stop(logger)
                 if logger.returncode != 0:
                     raise RuntimeError("logger did not shut down cleanly")
-                fresh = set((root / "logs").glob("dance_*.csv")) - before
-                if len(fresh) != 1:
-                    raise RuntimeError(f"expected one new CSV, found {len(fresh)}; refusing stale/ambiguous logs")
-                shutil.copyfile(fresh.pop(), args.out / "robot.csv")
                 status["complete"] = True
-        except (RuntimeError, KeyboardInterrupt) as exc:
+        except (RuntimeError, KeyboardInterrupt, OSError) as exc:
             status["error"] = str(exc)
         finally:
             # Ignore repeated signals while giving the owned children a chance to exit.
@@ -109,6 +130,25 @@ def main():
                 stop(controller)
                 stop(logger)
             finally:
+                if console_thread is not None:
+                    console_thread.join(timeout=5)
+                console_log.close()
+                fresh = set((root / "logs").glob("dance_*.csv")) - before
+                # Failed/aborted trial data is evidence too. Preserve all new files,
+                # but only identify robot.csv when attribution is unambiguous.
+                saved = args.out / "captured"
+                saved.mkdir(exist_ok=True)
+                for source in fresh:
+                    shutil.copyfile(source, saved / source.name)
+                if len(fresh) == 1:
+                    shutil.copyfile(next(iter(fresh)), args.out / "robot.csv")
+                    status["csv_saved"] = True
+                else:
+                    status["complete"] = False
+                    status["csv_error"] = f"expected one new CSV, found {len(fresh)}"
+                if controller is not None:
+                    status["controller_exit"] = controller.returncode
+                status["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                 (args.out / "status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
         return 0 if status["complete"] else 5
 

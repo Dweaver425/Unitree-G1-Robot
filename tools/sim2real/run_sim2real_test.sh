@@ -203,8 +203,7 @@ EOF
   ssh -t "$SSH" "python3 $REMOTE_RUN/trial.py --robot-dir $ROBOT_DIR --dance $DANCE --seconds $RUN_SECONDS --out $REMOTE_RUN"
   RC=$?
   set -e
-  scp "$SSH:$REMOTE_RUN/robot_logger.out" "$OUT/robot_logger.out" || true
-  scp "$SSH:$REMOTE_RUN/status.json" "$OUT/robot_status.json" || true
+  scp -r "$SSH:$REMOTE_RUN" "$OUT/remote_trial" || { echo "Remote logs retained at $SSH:$REMOTE_RUN" >&2; exit 5; }
   if [[ "$RC" -ne 0 ]]; then
     echo "Robot trial failed ($RC); artifacts retained at $SSH:$REMOTE_RUN" >&2
     exit 5
