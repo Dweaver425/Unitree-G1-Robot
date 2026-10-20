@@ -1,0 +1,9 @@
+# Normalize textual project documentation and manifests
+*.md text eol=lf
+*.csv text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+
+# NOTE: Do not configure Git LFS for datasets/models until rights and storage are reviewed.

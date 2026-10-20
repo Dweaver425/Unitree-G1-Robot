@@ -1,0 +1,2 @@
+asset_id,source_project,source_url,original_dof,target_dof,original_fps,target_fps,frames,sha256,license_status,pipeline_status,notes
+J_ShortDance13_SingleLadies,g1-moves,https://huggingface.co/datasets/exptech/g1-moves/tree/main/dance,29,23,120,50,700,,needs_individual_review,qa_pass,"23-DOF NPZ produced and static limit check passed; hash not yet recorded, simulation contact QA and training pending"

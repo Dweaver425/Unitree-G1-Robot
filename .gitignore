@@ -1,0 +1,78 @@
+# Python / virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.venv-*/
+venv/
+.env
+.env.*
+!.env.example
+
+# Raw robot telemetry and captures
+*.db3
+*.mcap
+*.bag
+*.bag.active
+*.sqlite3
+*.rosbag2*
+*.log
+*.tfevents*
+events.out.tfevents*
+*.mp4
+*.mov
+*.wav
+*.flac
+*.avi
+
+# Heavy source motion and model artifacts (by default; permission review first)
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.onnx
+*.onnx.data
+*.ckpt
+*.safetensors
+*.gguf
+*.tar
+*.tar.gz
+*.stl
+*.STL
+*.obj
+*.fbx
+*.bvh
+
+# Intermediate motion data; metadata manifest explicitly allowed
+*.csv
+!manifests/motion_manifest.csv
+
+# Model/checkpoint/data directories; docs are versioned instead
+logs/
+outputs/
+checkpoints/
+wandb/
+tensorboard/
+recordings/
+raw_data/
+processed_data/
+models/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Robot/config secrets and keys
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+config/private/

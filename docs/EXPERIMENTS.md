@@ -1,0 +1,70 @@
+# Experiments and evidence ledger
+
+Distinguish *user-observed data*, *calculated/derived data*, and *proposed commands*. This log is not proof of successful physical validation for custom 23-DOF policies.
+
+| Date | ID | Type | Result / evidence | Status |
+|---|---|---|---|---|
+| 2026-10-07–10 | `g1_moves_29dof_batch` | MJLab RL | 28/28 dances reported saved; example 1,000-iteration checkpoints; quality mixed/unevaluated | Checkpoints reported; not deployment cleared |
+| 2026-10-08/09 | `legacy_blunt_physical` | G1 custom experimental | 5 s physical motion; returned to damping; notable tracking discrepancies; historical raw-action/output mismatch | Historical, unsafe to reuse unchanged |
+| 2026-10-13 | `baseline_20261013_045303` | G1 ROS bag | 59.279 s; 243.6 MiB; `/lowstate` 61,641; `/secondary_imu` 60,971 | Recorded |
+| 2026-10-13 | `factory_dance_20261013_050357` | G1 ROS bag | 46.934 s; 192.6 MiB; reportedly stationary despite name | Recorded |
+| 2026-10-13 | `physical_dance_20261013_050615` | G1 factory Welcome | 51.380 s, 208.8 MiB, 52,834 lowstate and 52,248 secondary IMU | Factory motion observed working |
+| 2026-10-13 | `popping_602_20261013_051816` | G1 factory Popping | 48.985 s, 200.0 MiB, 50,606 lowstate and 50,135 secondary IMU | Recorded; active dance ~18.3 s |
+| 2026-10-13 | `g1_firmware_catalogue` | ROS high-level read request | `7100` with `fsm_id=550,api_id=1`, response `status=0` | Catalog retrieved |
+| 2026-10-19 | `single_ladies_csv` | Retarget 29→23 | `(1681,30)` CSV, 120 Hz, 627 KB | Produced |
+| 2026-10-19 | `single_ladies_npz` | Official Unitree FK 50 Hz | `(700,23)` joints and `(700,24,*)` bodies; all finite | Produced |
+| 2026-10-19 | `single_ladies_joint_limits` | Static model QA | 0/23 joint position violations; peak 9.317739 rad/s; root height 0.774939–0.816121 m | Passed *static* QA |
+| 2026-10-19 | `single_ladies_smoke_wandb` | 512-env PPO smoke | 124-D actor, 23 output actions; stopped at `wandb.Settings(start_method='thread')` before first training step | FAILED: logger |
+| Pending | `single_ladies_smoke_tensorboard` | 512-env PPO smoke | Proposed 100 iterations, save interval 50, `--agent.logger tensorboard` | NOT YET RUN/CONFIRMED |
+
+## New experiment record template
+
+```yaml
+run_id: "YYYYMMDD-HHMMSS_motion_name_task"
+created_utc: null
+operator: null
+hardware: "RTX 5090 / WSL2 Ubuntu 24.04"
+repo_commits:
+  project: null
+  unitree_rl_mjlab: null
+  mjlab: null
+source:
+  uri_or_local_path: null
+  attribution: null
+  license_verified: false
+  sha256: null
+motion:
+  source_dof: null
+  target_dof: 23
+  source_hz: null
+  training_hz: 50
+  frames: null
+  validation:
+    all_finite: null
+    joint_limit_violations: null
+    contact_checked: false
+training:
+  exact_command: null
+  environment_count: null
+  iterations_requested: null
+  iterations_completed: null
+  logger: tensorboard
+  random_seed: null
+  exit_code: null
+  checkpoint_path: null
+simulation_evaluation:
+  completion_rate: null
+  fall_rate: null
+  mean_joint_rmse_rad: null
+  foot_slip_metric: null
+  self_collision_metric: null
+  notes: null
+hardware_deployment:
+  permitted: false
+  approval_record: null
+  safe_stop_verified: false
+  trial_id: null
+notes: null
+```
+
+Never label `training complete` from exit code alone without inspecting policy and quality metrics.
