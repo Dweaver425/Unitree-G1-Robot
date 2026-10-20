@@ -55,8 +55,8 @@ JOINT_NAMES = [
     "right_wrist_roll", "right_wrist_pitch", "right_wrist_yaw",
 ]
 
-# Verdict thresholds
-CMD_BIAS_RAD = 0.05     # mean |cmd offset| above this => export/training bias
+# Diagnostic thresholds; these do not establish deployment safety.
+CMD_BIAS_RAD = 0.05     # mean |cmd offset| above this => command discrepancy worth investigating
 Q_RMSE_GOOD_RAD = 0.03  # mean joint q RMSE bands
 Q_RMSE_MOD_RAD = 0.10
 
@@ -77,7 +77,7 @@ def load_csv(path):
     if not path.exists():
         die(f"CSV not found: {path}")
 
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f)
         header = next(reader, None)
         rows = list(reader)
@@ -138,6 +138,9 @@ def dancing_rows(data, phases):
     if t[-1] < 0.5:
         die(f"only {t[-1]:.2f} s of DANCING data")
 
+    if np.max(np.diff(t)) > 0.1 + 1e-9:
+        die("DANCING sampling gap exceeds 0.1 s; refusing interpolation across missing data")
+
     return t, rows
 
 
@@ -185,7 +188,11 @@ def compare(dance, sim_csv, robot_csv, out_dir):
 
     metrics = {
         "dance": dance,
-        "generated": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "alignment": "first DANCING row; no clock synchronization or latency correction",
+        "hardware_validated": False,
+        "sim_coverage_fraction": float(grid[-1] / s_t[-1]),
+        "robot_coverage_fraction": float(grid[-1] / r_t[-1]),
         "sim_seconds": float(s_t[-1]),
         "robot_dancing_seconds": float(r_t[-1]),
         "compared_seconds": float(grid[-1]),
@@ -230,6 +237,15 @@ def compare(dance, sim_csv, robot_csv, out_dir):
         )
 
     metrics["base"] = base
+    metrics["warnings"] = [
+        "29 logged slots are compared; this does not verify 23-active-joint compatibility.",
+        "Phase-onset alignment does not verify synchronized controller references.",
+        "Torque and position comparisons require verified sensor provenance and coordinate frames.",
+    ]
+    if min(metrics["sim_coverage_fraction"], metrics["robot_coverage_fraction"]) < 0.95:
+        metrics["warnings"].append("Less than 95% of at least one DANCING recording was compared.")
+    if any(base[f"{side}_max_abs_{axis}_deg"] > 35 for side in ("sim", "robot") for axis in ("roll", "pitch")):
+        metrics["warnings"].append("Tilt exceeds the 35 degree diagnostic threshold; low joint RMSE does not imply stability.")
 
     q_rmse = np.array([m["q_rmse"] for m in metrics["joints"]])
     bias = np.array(
@@ -252,7 +268,8 @@ def compare(dance, sim_csv, robot_csv, out_dir):
         "max_q_rmse_rad": float(q_rmse.max()),
         "max_q_rmse_joint": JOINT_NAMES[int(q_rmse.argmax())],
         "mean_abs_cmd_offset_rad": mean_bias,
-        "bias_flag": bool(mean_bias > CMD_BIAS_RAD),
+        "bias_flag": bool(np.any(bias > CMD_BIAS_RAD)),
+        "bias_joints": [JOINT_NAMES[j] for j in np.flatnonzero(bias > CMD_BIAS_RAD)],
         "gap": gap,
     }
 
@@ -280,94 +297,33 @@ def compare(dance, sim_csv, robot_csv, out_dir):
 
 def write_report_md(path, m, sim_csv, robot_csv):
     v = m["verdict"]
-
     lines = [
-        f"# Sim vs Robot comparison — {m['dance']}",
-        "",
-        f"Generated: {m['generated']}",
-        "",
-        f"- Sim log: `{sim_csv}` ({m['sim_seconds']:.2f} s DANCING)",
-        f"- Robot log: `{robot_csv}` ({m['robot_dancing_seconds']:.2f} s DANCING)",
-        f"- Compared: {m['compared_seconds']:.2f} s @ 50 Hz ({m['samples']} samples)",
-        "",
-        "## Verdict",
-        "",
-        f"- Gap: **{v['gap']}** (mean joint q RMSE {v['mean_q_rmse_rad']:.4f} rad)",
-        f"- Worst joint: {v['max_q_rmse_joint']} (q RMSE {v['max_q_rmse_rad']:.4f} rad)",
-        f"- Mean |cmd offset|: {v['mean_abs_cmd_offset_rad']:.4f} rad",
-    ]
-
+        f"# Simulation / telemetry comparison: {m['dance']}", "",
+        f"Generated (UTC): {m['generated']}", "",
+        f"- Simulation: `{sim_csv}` ({m['sim_seconds']:.2f} s DANCING)",
+        f"- Telemetry: `{robot_csv}` ({m['robot_dancing_seconds']:.2f} s DANCING)",
+        f"- Compared: {m['compared_seconds']:.2f} s, {m['samples']} samples at 50 Hz",
+        f"- Coverage: sim {m['sim_coverage_fraction']:.1%}; telemetry {m['robot_coverage_fraction']:.1%}",
+        f"- Joint-gap diagnostic band: **{v['gap']}**; mean RMSE {v['mean_q_rmse_rad']:.4f} rad",
+        f"- Worst joint: {v['max_q_rmse_joint']} ({v['max_q_rmse_rad']:.4f} rad RMSE)",
+        "", "These bands are descriptive heuristics, not a physical deployment pass/fail.",
+        "", "## Interpretation limits", "",
+    ] + [f"- {warning}" for warning in m["warnings"]]
     if v["bias_flag"]:
-        lines.append(
-            "- **Systematic export bias flagged** (mean |cmd offset| > "
-            f"{CMD_BIAS_RAD} rad). The robot is tracking a different target "
-            "than the sim. Per HANDOFF §8, the ONNX export is the raw actor "
-            "output, NOT the MJLab scaled+offset target (gap up to ~1.59 "
-            "rad). Run the parity checker first: "
-            "`~/projects/\"G1 Robot\"/mjlab-upstream/mjlab_compare_logger.py` "
-            "(hardcoded J_Dance21_Blunt), or re-export with the scaled target."
-        )
-
-    lines += ["", "## Per-joint (resampled to common 50 Hz grid)", ""]
-    lines.append(
-        "| Joint | q RMSE (rad) | q MAE (rad) | q max absolute difference | "
-        "cmd offset mean (rad) | cmd RMSE | tau RMSE |"
-    )
-    lines.append(
-        "|---|---|---|---|---|---|---|"
-    )
-
+        lines += ["- Command offset exceeds 0.05 rad on: " + ", ".join(v["bias_joints"]) +
+                  ". Check synchronization, clipping, observation parity, and action transforms; offset alone does not identify the cause."]
+    lines += ["", "## Per-joint metrics", "",
+              "| Joint | q RMSE (rad) | q MAE | q max absolute difference | cmd mean offset | cmd RMSE | tau RMSE |",
+              "|---|---|---|---|---|---|---|"]
     for j in m["joints"]:
-        lines.append(
-            f"| {j['name']} | {j['q_rmse']:.4f} | {j['q_mae']:.4f} | "
-            f"{j['q_max_abs']:.4f} | {j['cmd_offset_mean']:+.4f} | "
-            f"{j['cmd_rmse']:.4f} | {j['tau_rmse']:.2f} |"
-        )
-
-    b = m["base"]
-    lines += [
-        "", "## Base motion", "",
-        "| Quantity | Sim | Robot |",
-        "|---|---|---|",
-        f"| max absolute roll (deg) | {b['sim_max_abs_roll_deg']:.2f} | "
-        f"{b['robot_max_abs_roll_deg']:.2f} |",
-        f"| max absolute pitch (deg) | {b['sim_max_abs_pitch_deg']:.2f} | "
-        f"{b['robot_max_abs_pitch_deg']:.2f} |",
-        f"| pos_x range (m) | {b['sim_range_pos_x_m']:.3f} | "
-        f"{b['robot_range_pos_x_m']:.3f} |",
-        f"| pos_y range (m) | {b['sim_range_pos_y_m']:.3f} | "
-        f"{b['robot_range_pos_y_m']:.3f} |",
-        f"| pos_z range (m) | {b['sim_range_pos_z_m']:.3f} | "
-        f"{b['robot_range_pos_z_m']:.3f} |",
-        "", "## How to read this",
-        "",
-        f"- **q RMSE** — tracking gap: how far the robot's joints lag/differ "
-        f"from the sim. Bands: < {Q_RMSE_GOOD_RAD} rad good, "
-        f"{Q_RMSE_GOOD_RAD}–{Q_RMSE_MOD_RAD} moderate, > {Q_RMSE_MOD_RAD} large.",
-        "- **cmd offset mean** — signed, per joint. Consistent sign across "
-        "joints of one leg = the robot is tracking a shifted target (export "
-        "bias, HANDOFF §8); scattered signs = dynamics gap (PD gains, friction, "
-        "backlash).",
-        "- **tau RMSE** — torque mismatch between the sim's PD controller and "
-        "the robot's tau estimate. Informative only (different torque "
-        "estimation paths).",
-        "- **pos range** — how far the base drifts. Sim pos is start-relative; "
-        "robot pos is the EKF world frame, so absolute values are not "
-        "comparable — compare the RANGES.",
-        "", "## If the gap is large",
-        "",
-        "1. Bias flag set → fix the export first (parity checker / re-export), "
-        "then re-run this test.",
-        "2. No bias, large q gap → retrain on the robot-relevant task. Use "
-        "HANDOFF §7's template, substituting the matching 29-DOF tracking "
-        "task for this dance (§7's example is the 23-DOF SingleLadies task — "
-        "do NOT fabricate a task name). Keep `--agent.logger tensorboard` "
-        "(W&B pydantic crash in RSL-RL 5.0.1).",
-        "3. Small q gap, large tau gap → tune sim PD gains toward the robot's "
-        "before trusting sim numbers.",
-        "",
-    ]
-
+        lines.append(f"| {j['name']} | {j['q_rmse']:.4f} | {j['q_mae']:.4f} | {j['q_max_abs']:.4f} | {j['cmd_offset_mean']:+.4f} | {j['cmd_rmse']:.4f} | {j['tau_rmse']:.4f} |")
+    lines += ["", "## Base statistics", "", "| Quantity | Sim | Telemetry |", "|---|---|---|"]
+    for axis in ("roll", "pitch"):
+        lines.append(f"| max absolute {axis} (deg) | {m['base'][f'sim_max_abs_{axis}_deg']:.2f} | {m['base'][f'robot_max_abs_{axis}_deg']:.2f} |")
+    for axis in ("pos_x", "pos_y", "pos_z"):
+        lines.append(f"| {axis} range (m) | {m['base'][f'sim_range_{axis}_m']:.3f} | {m['base'][f'robot_range_{axis}_m']:.3f} |")
+    lines += ["", "## Follow-up", "",
+              "Verify exact joint mapping, synchronized commands, observation/action semantics, and simulator configuration before attributing discrepancies to export or dynamics. Inspect falls and per-joint outliers before considering training or gain changes.", ""]
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -381,6 +337,8 @@ def print_verdict(m):
           f"worst {v['max_q_rmse_joint']} {v['max_q_rmse_rad']:.4f})")
     print(f"Cmd offset: {v['mean_abs_cmd_offset_rad']:.4f} rad mean |.| "
           f"[bias flag: {'YES' if v['bias_flag'] else 'no'}]")
+    for warning in m["warnings"]:
+        print(f"REVIEW: {warning}")
 
 
 # Header column indices (218-col schema)
@@ -402,8 +360,13 @@ def selftest(sim_csv, out_dir, seed=0):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     robot_csv = out_dir / "selftest_robot.csv"
+    if robot_csv.resolve() == Path(sim_csv).resolve():
+        die("selftest output would overwrite the source CSV")
 
     header, data, _phases = load_csv(sim_csv)
+    _, data = dancing_rows(data, _phases)
+    data = data.copy()
+    data[:, 1] -= data[0, 1]
     n = len(data)
     t_max = float(data[-1, 1]) if n else 1.0
 
@@ -458,7 +421,10 @@ def selftest(sim_csv, out_dir, seed=0):
 
     print(f"selftest: wrote {robot_csv} ({len(out_rows)} rows, "
           f"seed={seed})")
-    compare("SELFTEST", str(sim_csv), str(robot_csv), out_dir)
+    metrics = compare("SELFTEST", str(sim_csv), str(robot_csv), out_dir)
+    if not 0.015 < metrics["verdict"]["mean_q_rmse_rad"] < 0.025:
+        die("selftest did not recover injected joint noise")
+    return metrics
 
 
 def main():
@@ -487,4 +453,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, UnicodeError, csv.Error, ValueError) as exc:
+        die(str(exc))

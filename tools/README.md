@@ -13,6 +13,9 @@ Contents:
 - `run_sim2real_test.sh` — orchestrator: sim → (optional) robot → compare.
 - `compare_sim_robot.py` — log comparison; writes `report.md` / `report.json`
   / `report.npz`; `--selftest` verifies the pipeline with synthetic data.
+- `summarize_sim.py` ? automatic simulation tilt/tracking diagnostics.
+- `remote_trial.py` ? optional owned-process physical-trial supervisor; not physically tested.
+- `test_comparison.py` ? offline regression tests.
 - `README.md` (inside `sim2real/`) — usage, safety checklist, per-dance
   status, metric definitions.
 

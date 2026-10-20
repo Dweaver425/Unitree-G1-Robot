@@ -1,0 +1,2 @@
+# Standalone CSV comparison and diagnostics only; no simulator or robot SDK.
+numpy>=2.0,<3

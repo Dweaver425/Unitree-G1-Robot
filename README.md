@@ -4,7 +4,7 @@ Research project for building a **reproducible 23-DOF motion-tracking pipeline**
 
 **Repository status (2026-10-20): Documentation and experimental sim2real comparison tools are present locally; private GitHub home: [Dweaver425/Unitree-G1-Robot](https://github.com/Dweaver425/Unitree-G1-Robot).** The project is **not a deployable robotics controller** at this stage.
 
-The [sim2real suite](tools/sim2real/README.md) includes 28 dance wrappers (two unavailable-policy stubs), an opt-in SSH robot workflow, and a CSV comparator. It depends on external local simulation and robot scripts and is not self-contained. The latest handoff reports a passing sim run and synthetic comparison; these do not validate physical deployment. See the [review](docs/REVIEW_2026-10-20.md) for current findings and verification limits.
+The [sim2real suite](tools/sim2real/README.md) includes 28 dance wrappers (two unavailable-policy stubs), an opt-in SSH robot workflow, and a CSV comparator. It depends on external local simulation and robot scripts and is not self-contained. Salsa short and full-duration simulation runs completed on 2026-10-20 but showed severe tilt; see [results](docs/SIMULATION_2026-10-20.md). Synthetic regression checks pass; these do not validate physical deployment. See the [review](docs/REVIEW_2026-10-20.md) for current findings and verification limits.
 
 ## Current milestone
 
@@ -35,3 +35,17 @@ Prefer **private** until university/project ownership, release permissions, data
 ## Disclaimer
 
 Experimental humanoid robotics research. Factory routines do not validate untested custom policies. Only deploy a custom policy after exact observation/action semantics, joint mapping, contact stability, simulator parity, failsafes and supervised stop/recovery procedures are verified.
+
+## Simulation-only testing
+
+In WSL, from `tools/sim2real/`:
+
+```bash
+./test_J_Dance2_Salsa.sh                 # full duration, no robot
+./test_J_Dance2_Salsa.sh --seconds 15    # short simulation
+./test_J_Dance2_Salsa.sh --sim-csv /path/to/sim.csv --robot-csv /path/to/robot.csv
+```
+
+The last command compares existing logs without simulation or robot access.
+External assets and environment setup: [suite guide](tools/sim2real/README.md).
+Offline regression checks: `python -m unittest discover -s tools/sim2real -p 'test_*.py'`.

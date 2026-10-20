@@ -1,138 +1,102 @@
-# sim2real test suite
+# Simulation and telemetry comparison
 
-Per-dance **sim → robot → compare** workflow.
+Default execution is simulation only. No SSH/SCP command runs unless `--robot`
+is explicitly supplied. A completed script does not establish stable motion.
 
-**Experimental tooling, not physical deployment clearance.** The table below records historical file availability and controller whitelist membership, not validated hardware readiness. The latest handoff reports that B_DadDance falls in simulation. Review the [current findings](../../docs/REVIEW_2026-10-20.md) before using this workflow.
+## Simulation today
 
-1. **Sim** — `g1-moves/sim_compare_logger.py` runs the dance's ONNX policy
-   in MuJoCo against the reference motion and writes `sim.csv` in the exact
-   218-column schema of the robot logger (`scripts/g1_dance_logger.py`).
-   The sim applies the same action clamps as the robot
-   (`run_g1_moves.py`: 0.04 rad/step rate limit, ±0.25 rad tracking window,
-   hardware joint limits), so `cmd` means the same thing on both sides.
-2. **Robot** (opt-in, `--robot`) — starts `g1_dance_logger.py` on the robot
-   over ssh, runs `run_g1_moves.py --dance <D> --arm --seconds <N>`, pulls
-   the resulting CSV back. Never unattended: typed `ROBOT` confirm here,
-   typed `ARM` at the robot, auto-abort on >35° tilt / >1.0 rad error.
-3. **Compare** — `compare_sim_robot.py` filters robot rows to `DANCING`,
-   rebases to t=0, resamples both sides onto a common 50 Hz grid, and writes
-   `report.md` / `report.json` / `report.npz`: per-joint q RMSE/MAE/max,
-   signed cmd offset, cmd RMSE, tau RMSE, base-motion stats, and a verdict.
-
-## Quickstart (sim only)
+Run from this directory in WSL/Linux:
 
 ```bash
-cd "$HOME/projects/G1 Robot/g1-dance-sim2real/tools/sim2real"
-./test_B_DadDance.sh                 # full motion duration
-./test_J_Dance21_Blunt.sh --seconds 5
+./test_J_Dance2_Salsa.sh                     # full source-motion duration
+./test_J_Dance2_Salsa.sh --seconds 15        # short simulation, no robot
 ```
 
-Outputs land under
-`g1-dance-sim2real/logs/sim2real/<Dance>/<timestamp>/` (gitignored):
+The external project root defaults to `$HOME/projects/G1 Robot`; override it
+with `--root DIR` or `G1_PROJECT_ROOT`. The Python interpreter defaults to
+`<root>/g1-moves/.venv/bin/python`; override it with `G1_PYTHON`.
 
-```
-<ts>/
-├── sim.csv  sim.log          # sim run, 218-col schema
-├── robot.csv                 # robot run (only with --robot / --robot-csv)
-├── compare.log
-├── report.md                 # human report + retrain guidance
-├── report.json
-└── report.npz                # resampled series (grid, sim_q, robot_q, ...)
-```
+Required external files:
 
-## Robot run
+- `<root>/g1-moves/sim_compare_logger.py` (the locally patched simulator)
+- `<root>/g1-moves/dance/<Dance>/training/<Dance>.npz`
+- `<root>/g1-moves/dance/<Dance>/policy/<Dance>_policy.onnx`
+- MuJoCo XML with its meshes, resolved by the external simulator
+- The simulator's compatible MuJoCo, ONNX Runtime, NumPy and SciPy environment
+
+These assets are deliberately outside Git. This repository is not a standalone
+policy distribution. Preserve their hashes and versions in experiment records.
+Do not assume a newly exported policy has matching action semantics.
+
+Outputs go into this checkout's `logs/sim2real/<Dance>/<timestamp>_<pid>/`:
+`sim.csv`, `sim.log`, and automatic `sim_summary.json`/`sim_summary.md`.
+Summaries report sample count, tilt, first threshold exceedance and command
+tracking error. The 35 degree tilt threshold is a diagnostic review trigger,
+not a hardware clearance. Simulation may finish with exit 0 while falling.
+
+## Compare existing data without simulation
 
 ```bash
-./test_J_Dance2_Salsa.sh --robot --ssh g1
-```
-
-Shows the safety checklist, waits for you to type `ROBOT` (anything else
-keeps the sim data and exits 0). Then: ssh preflight → start logger →
-`run_g1_moves.py --dance <D> --arm --seconds <N>` → stop logger → scp the
-CSV back → compare.
-
-To compare an already-collected robot CSV:
-
-```bash
-./test_J_Dance2_Salsa.sh --robot-csv /path/to/dance_20261019_120000.csv
-```
-
-This wrapper still runs a new simulation and requires its external assets.
-To compare two existing logs without simulation or robot access:
-
-```bash
+./test_J_Dance2_Salsa.sh --sim-csv /path/to/sim.csv --robot-csv /path/to/robot.csv
 python compare_sim_robot.py --sim /path/to/sim.csv --robot /path/to/robot.csv --out /path/to/report
-python compare_sim_robot.py --sim /path/to/sim.csv --selftest --out /path/to/selftest
 ```
 
-The comparator rejects unexpected headers, non-finite/non-numeric data,
-non-increasing elapsed timestamps, and separated DANCING segments. Phase-onset
-alignment is not clock synchronization; recording gaps and sensor provenance
-still require review. Gap bands and command-offset flags are diagnostic
-heuristics, not safety thresholds or proof of a particular cause.
+Both commands avoid simulator assets and robot connections; only Python and
+NumPy are required (`python -m pip install -r ../../requirements-analysis.txt`).
+`--robot-csv` alone still runs a new simulation and skips only robot execution.
+`--sim-csv` requires `--robot-csv` and rejects `--robot` and `--seconds`.
 
-## Per-dance status
+```bash
+python compare_sim_robot.py --sim /path/to/sim.csv --selftest --out /path/to/selftest
+python -m unittest discover -s . -p 'test_*.py'
+```
 
-| Dance | Sim (ONNX) | Robot (whitelist) |
-|---|---|---|
-| B_DadDance | ready | — (not whitelisted) |
-| J_Dance21_Blunt | ready | ready — full sim+robot path |
-| J_Dance2_Salsa | needs export | ready |
-| J_Dance7_Party | needs export | ready |
-| J_Dance11_Gnarly | needs export | ready |
-| B_LongDance | needs export | — |
-| B_SpiralDance | needs export | — |
-| B_StretchDance | needs export | — |
-| B_WiggleDance | needs export | — |
-| J_Dance0_StepTouch | needs export | — |
-| J_Dance12_LushLife | needs export | — |
-| J_Dance17_Shuffle | needs export | — |
-| J_Dance1_Modern | needs export | — |
-| J_Dance20_DWG | needs export | — |
-| J_Dance22_Thrilling | needs export | — |
-| J_Dance23_MidnightSun | needs export | — |
-| J_Dance3_Woah | needs export | — |
-| J_Dance4_Broadway | needs export | — |
-| J_Dance5_Hype | needs export | — |
-| J_Dance6_Sassy | needs export | — |
-| J_Dance8_WestCoast | needs export | — |
-| J_Dance9_PeaceMaker | needs export | — |
-| J_ShortDance13_SingleLadies | needs export | — |
-| J_ShortDance14_Disco | needs export | — |
-| J_ShortDance15_Nineties | needs export | — |
-| J_ShortDance16_JazzWalk | needs export | — |
-| J_Dance18_TikTok | **no policy** | — |
-| J_Dance19_LetsGO | **no policy** | — |
+The seeded selftest injects synthetic noise and IDLE pre-roll; its output is
+synthetic telemetry, never a real robot result. It checks recovered noise.
 
-"needs export" = ONNX not yet present on WSL. The wrapper prints the exact
-Windows export command; note the exported `policy/<Dance>.onnx` must be
-renamed to `policy/<Dance>_policy.onnx` when copied to WSL.
+## Comparison interpretation
 
-## Metrics & thresholds
+The 218-column schema contains 29 slots. Both recordings must have one continuous
+DANCING segment, strictly increasing elapsed time and finite numeric values.
+Sampling gaps greater than 0.1 s are rejected instead of silently interpolated.
+Both segments are independently rebased to their first DANCING sample and
+resampled at 50 Hz inside their shared time span. This does not establish clock
+synchronization, latency parity or matching command/reference timelines.
 
-- **q RMSE** (per joint, rad): mean < 0.03 good; 0.03–0.10 moderate;
-  > 0.10 large.
-- **cmd offset mean** (per joint, signed): mean |offset| > 0.05 rad flags a
-  **systematic export bias** (HANDOFF §8 — ONNX export is the raw actor
-  output, not the MJLab scaled+offset target, gap up to ~1.59 rad). Run the
-  parity checker (`mjlab-upstream/mjlab_compare_logger.py`) or re-export
-  before trusting anything else.
-- **tau RMSE** — sim PD torque vs robot tau estimate; informative only.
-- **pos range** — sim pos is start-relative, robot pos is EKF world frame:
-  compare ranges, not absolute values.
+Reports include per-joint q/command/torque metrics, coverage fractions, tilt and
+interpretation warnings. Mean q RMSE bands are <=0.03 rad good, <=0.10 moderate,
+otherwise large. These are descriptive heuristics. Any joint's absolute mean
+command offset >0.05 rad triggers investigation, without diagnosing its cause.
+Low mean error can coexist with falls or inactive channels. Torque estimates and
+position ranges require verified sensor/frame provenance.
 
-## Limitations
+## Optional physical workflow (not exercised in this review)
 
-- Robot side only supports the 4 whitelisted dances in `run_g1_moves.py`
-  (Salsa, Party, Gnarly, Blunt); the orchestrator warns for others.
-- Sim `pos`/`tau` are not directly comparable to the robot's (see above).
-- Robot rows are filtered to the DANCING phase; ENTER_POSE/RETURN_POSE are
-  excluded from the comparison.
+`--robot` can invoke an external controller and must only be used for a separately
+reviewed, supervised trial. Both typed confirmations remain: ROBOT in the wrapper,
+ARM in the external controller. Whitelist membership is not deployment clearance.
+Only Salsa, Party, Gnarly and Blunt are accepted, before any SSH connection.
 
-## Repo note
+Host arguments and remote paths are restricted before shell interpolation.
+A per-run supervisor holds an advisory lock, owns its logger subprocess, checks
+startup, retains the controller exit status and copies exactly one newly created
+CSV. Broad process-name kills and latest-log selection are no longer used.
+Failures return exit 5 and retain run-specific status/logs on the remote host.
+Cleanup on interruption is best effort; SSH/Ctrl+C is not a hardware emergency stop.
 
-WSL (`~/projects/G1 Robot/g1-dance-sim2real/tools/sim2real/`) is the
-canonical operational copy, mirrored to Windows. GitHub home:
-[Dweaver425/Unitree-G1-Robot](https://github.com/Dweaver425/Unitree-G1-Robot).
-The Windows review changes still need reconciliation with WSL.
-All `logs/` output is gitignored by the root `.gitignore`.
+The historical logger hardcodes `/home/unitree/g1_dance` (including phase and CSV
+paths). Alternate robot directories are rejected until that logger is audited
+and made configurable. Existing unmanaged logging sessions remain the operator's
+responsibility. No physical workflow was run or validated here.
+
+## Availability
+
+There are 28 wrappers; TikTok and LetsGO are unavailable-policy stubs (exit 2).
+Availability of other ONNX files is environment-specific and checked at runtime.
+On 2026-10-20 Salsa's existing Windows ONNX was copied to WSL for simulation.
+Its 15-second and full-duration runs completed but showed large tilt. See
+[simulation results](../../docs/SIMULATION_2026-10-20.md).
+
+WSL contains the external operational dependencies. This Windows checkout is the
+Git working tree and can be run through its `/mnt/c/...` path from WSL; do not
+blindly overwrite the separate historical WSL repository copy.

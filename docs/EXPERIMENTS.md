@@ -17,6 +17,12 @@ Distinguish *user-observed data*, *calculated/derived data*, and *proposed comma
 | 2026-10-19 | `single_ladies_smoke_wandb` | 512-env PPO smoke | 124-D actor, 23 output actions; stopped at `wandb.Settings(start_method='thread')` before first training step | FAILED: logger |
 | Pending | `single_ladies_smoke_tensorboard` | 512-env PPO smoke | Proposed 100 iterations, save interval 50, `--agent.logger tensorboard` | NOT YET RUN/CONFIRMED |
 
+## Simulation tests verified on 2026-10-20
+
+Salsa short (15 s, 750 samples) and full (35.8333 s, 1791 samples) runs completed
+without robot access, but reached approximately 179.5 degree roll. Software
+execution passed; stability did not. [Input hashes and results](SIMULATION_2026-10-20.md).
+
 ## New experiment record template
 
 ```yaml

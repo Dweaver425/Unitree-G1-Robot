@@ -4,12 +4,12 @@
 
 ## Phase 0 — Repository and environment provenance
 
-- [ ] Create a **new** private GitHub repository separate from existing upstream clones.
+- [x] Create a **new** private GitHub repository separate from existing upstream clones: `Dweaver425/Unitree-G1-Robot`.
 - [ ] Review and document institute/robot ownership and permitted publication level.
 - [ ] Capture upstream repository URLs, exact Git SHAs, dirty working tree state, Python versions, package freeze, GPU/driver version (without secrets).
 - [ ] Confirm no raw binaries/secrets are accidentally tracked; add code, source manifests, fixtures after explicit review.
 
-**Gate:** clean metadata-only repository with traceable upstream dependencies.
+**Gate:** reviewed source/documentation repository with traceable external dependencies and excluded raw assets.
 
 ## Phase 1 — Single Ladies smoke training
 

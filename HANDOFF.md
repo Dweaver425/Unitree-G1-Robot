@@ -1,5 +1,11 @@
 # Unitree G1 EDU Dance — Project Handoff
 
+> Historical snapshot from 2026-10-19. Current private repository:
+> [Unitree-G1-Robot](https://github.com/Dweaver425/Unitree-G1-Robot).
+> Later verified changes: [review](docs/REVIEW_2026-10-20.md) and
+> [simulation results](docs/SIMULATION_2026-10-20.md).
+> Repository-creation statements below describe the earlier date.
+
 **As-of:** 2026-10-19  
 **Proposed repository:** `g1-dance-sim2real` (working name; not created on GitHub)  
 **Project state:** motion conversion and static QA working; 23-DOF policy training blocked at optional logging initialization; no validated physical deployment of the new 23-DOF policy.  
