@@ -8,6 +8,10 @@ I have included my [demo PowerPoint](../presentation/G1_Technology_Demo_Dance_Sh
 
 I am recording my overall demo experience in this December 13 update. I keep detailed test measurements separate in my engineering record.
 
+## My demo footage
+
+I have added my [harness-supported dance clip](../presentation/videos/IMG_0215.MP4) and [hallway walking clip](../presentation/videos/54cab00ffd7a4885bc1449ca896e49a2.MP4) as standalone videos. I use them to show my robot's lab dance movements and hallway walking alongside an operator. I describe both clips in my [video gallery](../presentation/videos/README.md).
+
 ## Next phase: develop dances
 
 My next software and motion priority is to develop dances for my 23-DOF G1. I will build on my existing references, simulation tools and hardware-demo experience. For each new dance, I will keep a traceable reference and policy, evaluate it in simulation, and document supported hardware tests in my tested-status report.

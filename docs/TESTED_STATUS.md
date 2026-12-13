@@ -8,6 +8,12 @@ As of December 13, I have delivered multiple technology demos, and they went ext
 
 My next priorities are developing dances and building a larger gantry-style harness, inspired by a giant 3D printer. I want my robot to move more freely while the harness catches falls to reduce damage during testing. I have not built or catch-tested it yet. I describe my plans in the [project update](PROJECT_UPDATE_2026-12-13.md) and [concept note](GANTRY_HARNESS_CONCEPT.md).
 
+## My added video evidence
+
+I added two original clips on December 13: a [32.14-second harness-supported lab dance](../presentation/videos/IMG_0215.MP4) and an [11.13-second hallway walking clip](../presentation/videos/54cab00ffd7a4885bc1449ca896e49a2.MP4). I reviewed sampled frames across both recordings and checked their duration, resolution and audio-track metadata. I preserve their checksums in my [video manifest](../presentation/videos/manifest.json).
+
+I treat these as visual demonstrations. I have not established their recording dates or exact controller/policy versions, and I do not use them to revise my measured policy qualification or recovery results.
+
 ## Evidence and interpretation
 
 | Area / date | Test or observation | Result and limit |

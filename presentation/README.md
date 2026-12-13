@@ -12,6 +12,15 @@ I use these five slides to introduce my robot, explain the voice flow, show the 
 
 I preserve this deck as a record of my demonstration. I track later hardware limitations and offline test results in my [tested status](../docs/TESTED_STATUS.md). I do not use a short hardware clip to establish autonomous balance, safe recovery or a complete hardware dance.
 
+## My standalone demo videos
+
+I have also included the original clips separately from my PowerPoint:
+
+- [My harness-supported dance demo, 32.14 seconds](videos/IMG_0215.MP4).
+- [My hallway walking demo, 11.13 seconds](videos/54cab00ffd7a4885bc1449ca896e49a2.MP4).
+
+I keep descriptions and metadata in my [video gallery](videos/README.md).
+
 ## Upload troubleshooting
 
 The original contains approximately 52.7 MB of MP4 payloads. The sharing copy keeps both clips, using smaller H.264/AAC encodings. Slide XML, masters, layouts, notes, images and relationship files remain byte-for-byte unchanged. Lower video resolution and additional video compression are the tradeoff.

@@ -1,0 +1,26 @@
+{
+  "added_on": "2026-12-13",
+  "recording_dates": "not established",
+  "videos": [
+    {
+      "file": "IMG_0215.MP4",
+      "duration_seconds": 32.141666666666666,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "has_audio_track": true,
+      "bytes": 14153445,
+      "sha256": "32922025bfc70592a0171a56b459368925e44d6c220b8906afd06315ae79e957"
+    },
+    {
+      "file": "54cab00ffd7a4885bc1449ca896e49a2.MP4",
+      "duration_seconds": 11.133333333333333,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "has_audio_track": false,
+      "bytes": 4592969,
+      "sha256": "b530bacd532b2195b4460045294e094a40eaf9d97052b6750a7866b98ba48934"
+    }
+  ]
+}

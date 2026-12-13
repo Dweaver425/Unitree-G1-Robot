@@ -6,6 +6,8 @@ I recorded this proposed development on December 13, 2026. I am documenting my g
 
 I want to build a large gantry-style harness for my Unitree G1, inspired by the frame and moving carriage of a giant 3D printer. I want my robot to move around a larger test area with support available above it. If it loses balance during dance development, my goal is for the system to catch the fall and reduce the risk of damage.
 
+I show my existing overhead support setup in my [lab dance clip](../presentation/videos/IMG_0215.MP4). I want my proposed gantry to give me a larger useful movement area than that current setup.
+
 ## What I want the system to do
 
 | Need | Intended outcome | Evidence still needed |

@@ -12,6 +12,10 @@ The successful demos are my latest project milestone. My detailed engineering re
 
 My [sim2real suite](tools/sim2real/README.md) includes 28 dance wrappers (two unavailable-policy stubs), an opt-in SSH robot workflow, and a CSV comparator. It depends on external local simulation and robot scripts and is not self-contained. My short and full-duration Salsa simulation runs completed on October 20 but showed severe tilt; I documented the [results](docs/SIMULATION_2026-10-20.md). I preserve my [October review](docs/REVIEW_2026-10-20.md) as history and list failures and Windows-specific limitations in my [December offline check results](docs/TESTED_STATUS.md#fresh-offline-checks-december-13). I do not treat these checks as physical deployment validation.
 
+## My demo videos
+
+I have added my [harness-supported dance demo (32.14 s)](presentation/videos/IMG_0215.MP4) and [hallway walking demo (11.13 s)](presentation/videos/54cab00ffd7a4885bc1449ca896e49a2.MP4). I describe the footage and preserve the original files in my [video gallery](presentation/videos/README.md).
+
 ## Research milestones and later results
 
 - I have delivered multiple technology demos that went extremely well, as of my December 13 update.

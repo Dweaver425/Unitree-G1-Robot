@@ -79,3 +79,7 @@ config/private/
 
 # Office presentation/document lock files
 ~$*
+
+# Original demo videos I explicitly selected for publication
+!/presentation/videos/IMG_0215.MP4
+!/presentation/videos/54cab00ffd7a4885bc1449ca896e49a2.MP4
