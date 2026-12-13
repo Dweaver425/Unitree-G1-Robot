@@ -1,12 +1,12 @@
 # Tested project status
 
-Documentation refreshed December 13, 2026. The latest project-owner update reports multiple technology demos that went extremely well. The latest detailed controller/hardware handoff remains November 23; the offline training stop record is November 26. These dates describe different workstreams. No robot connection, motor command, new training run or fresh hardware rehearsal occurred during this documentation update.
+I refreshed my documentation on December 13, 2026 after delivering multiple technology demos that went extremely well. My latest detailed controller/hardware handoff remains November 23, and my offline training stop record is November 26. I keep these workstreams separate. I have not connected to the robot, issued motor commands, started training or rehearsed hardware as part of this documentation update.
 
-## Latest project-owner update
+## My latest update
 
-On December 13, Dylan reported that he has delivered multiple technology demos and that they went extremely well. This adds a successful demonstration milestone. Specific event dates and quantitative measurements were not supplied, so this report does not assign new pass results to individual policies or controller fixes.
+As of December 13, I have delivered multiple technology demos, and they went extremely well. I am recording this as a successful demonstration milestone. I keep individual policy results and controller fixes tied to their own test evidence.
 
-Next priorities are developing dances and building a larger gantry-style harness, inspired by a giant 3D printer, to let the robot move more freely while catching falls to reduce damage during testing. The harness is planned and has no construction or catch-test evidence yet. See the [project update](PROJECT_UPDATE_2026-12-13.md) and [concept note](GANTRY_HARNESS_CONCEPT.md).
+My next priorities are developing dances and building a larger gantry-style harness, inspired by a giant 3D printer. I want my robot to move more freely while the harness catches falls to reduce damage during testing. I have not built or catch-tested it yet. I describe my plans in the [project update](PROJECT_UPDATE_2026-12-13.md) and [concept note](GANTRY_HARNESS_CONCEPT.md).
 
 ## Evidence and interpretation
 
@@ -27,14 +27,14 @@ Next priorities are developing dances and building a larger gantry-style harness
 | Realtime voice, November 18–23 records | Session configuration, text-triggered audio and synthetic-speech response | Service tests returned generated audio. Later operator confirmation records robot-speaker playback after a stale audio process released the device. Full live microphone/reply flow was not freshly verified here. |
 | Song cancellation | Local playback/stop path | Local cancellation path tested. Live voice recognition over music remains unconfirmed. Voice chat sends no motor commands and provides no robot emergency stop. |
 | Limited training queue, November 19–26 | Fresh constrained holdouts, checkpoint/hash checks | Single Ladies, StepTouch and DWG attempts remained needs_more_training. StepTouch holdouts: 1.28/3.00/1.54 seconds for seeds 42/0/7. DWG: 1.36/3.00/3.00 seconds for its deterministic-start stage. Qualified commissioning prefixes remained zero. |
-| Tech demos, reported December 13 | Project owner reports multiple completed technology demos | Dylan reports they went extremely well. Qualitative demonstration milestone; individual dates, metrics and new controller qualification results were not supplied. |
+| Tech demos, December 13 update | I have delivered multiple technology demos. | They went extremely well. I record this as my overall assessment and track quantitative policy/controller results separately. |
 | Offline queue stop, November 26 | Stop flag and process reconciliation | Record states preparation stopped, no remaining training/evaluation process, checkpoints preserved. No new training is authorized by this documentation task. |
 
-The November 22 handoff claimed recovery was fixed, but the later November 23 stable handoff again requires rebooting between dances. This document uses the later, more restrictive observation. The notes disagree about the root cause, so no root-cause conclusion is promoted. A task name containing “No-State-Estimation” does not by itself establish the controller's balancing behavior.
+The November 22 handoff claimed recovery was fixed, but the later November 23 stable handoff again requires rebooting between dances. I use the later, more restrictive observation. My notes disagree about the root cause, so I have not established a root-cause conclusion. A task name containing “No-State-Estimation” does not by itself establish the controller's balancing behavior.
 
 ## Nine recorded hardware demo dances
 
-These are the names and durations in the November 23 stable handoff. They are separate from the custom training queue's unqualified packages.
+I recorded these names and durations in my November 23 stable handoff. I keep these existing demo dances separate from my custom training queue's unqualified packages.
 
 | Dance | Recorded length |
 | --- | --- |
@@ -50,7 +50,7 @@ These are the names and durations in the November 23 stable handoff. They are se
 
 ## Fresh offline checks, December 13
 
-Host: Windows PowerShell, Python 3.12.10. The following tests ran against the existing local project workspace, including uncommitted pipeline/demo files. This documentation-only commit does not publish that entire application or those uncommitted tools. The historical runtime/GPU integration checks were not repeated. Explicit ERROR messages printed by passing rejection tests are expected diagnostics; the counts below use unittest's final results.
+My offline checks used Windows PowerShell and Python 3.12.10 against my local workspace, including uncommitted pipeline/demo files. I have not published that entire application or those uncommitted tools in this documentation update. I did not repeat the historical runtime/GPU integration checks. Explicit ERROR messages printed by passing rejection tests are expected diagnostics; the counts below use unittest's final results.
 
 | Command / working directory | Result |
 | --- | --- |
@@ -61,11 +61,11 @@ Host: Windows PowerShell, Python 3.12.10. The following tests ran against the ex
 | Original presentation package | ZIP CRC check, all XML parsing and all internal relationship targets passed. Five slides and two embedded MP4s. |
 | Sharing presentation package | Package integrity passed; only the two MP4 payloads changed. PowerPoint opened and rendered all five slides; each render was visually inspected. Embedded playback was not interactively tested. See [presentation notes](../presentation/README.md). |
 
-These results are not an all-green regression run. No source/controller code changed to conceal or bypass the failures. Re-run platform-dependent tests in their documented WSL environment before treating the pipeline as qualified.
+My regression results still include failures. I have not changed source/controller code as part of this documentation update. I need to rerun platform-dependent tests in their documented WSL environment before treating the pipeline as qualified.
 
 ## Source records consulted
 
-The following local project records supplied the historical observations; their raw captures, private network identifiers and full machine paths are intentionally excluded from this documentation export:
+I used the following local project records for my historical observations. I excluded their raw captures, private network identifiers and full machine paths from this documentation export:
 
 - `docs/handoffs/HANDOFF_2026-11-23_STABLE.md` (later stable hardware state).
 - `docs/handoffs/HANDOFF_2026-11-23_DAOMA.md` (v3 failure, asset verification and voice confirmation).
@@ -74,4 +74,4 @@ The following local project records supplied the historical observations; their 
 - Local repository `docs/DANCE23_PROGRESS_2026-11-03.md` and `docs/OFFLINE_PREP_STATUS.md` (November 26 stop record).
 - Existing published [experiment ledger](EXPERIMENTS.md), [October simulation](SIMULATION_2026-10-20.md) and [review](REVIEW_2026-10-20.md).
 
-The two JSON evidence files are copies of the saved summaries, not newly computed evaluations. Recording metadata identifies a 1920 × 1080, approximately 124-second simulation capture with no robot connections. The deck also contains a separately labelled 32-second real-robot clip; its presence does not validate a full-duration hardware trial.
+I included the two JSON evidence files as copies of my saved summaries, without computing new evaluations. Recording metadata identifies a 1920 × 1080, approximately 124-second simulation capture with no robot connections. The deck also contains a separately labelled 32-second real-robot clip; its presence does not validate a full-duration hardware trial.

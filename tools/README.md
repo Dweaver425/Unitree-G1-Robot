@@ -23,7 +23,7 @@ Notes:
 
 - The simulation logger `sim_compare_logger.py` is NOT duplicated here; the
   operational copy lives in the sibling `g1-moves/` project (WSL canonical).
-- Robot runs are user-supervised only — read the safety checklist in
+- I supervise robot runs and follow the safety checklist in
   `sim2real/README.md` before using `--robot`.
 - Logs land in `g1-dance-sim2real/logs/sim2real/` (gitignored).
 

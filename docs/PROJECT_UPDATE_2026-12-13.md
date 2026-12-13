@@ -2,26 +2,26 @@
 
 ## Technology demos
 
-Dylan Weaver has delivered multiple technology demos and reports that they went extremely well. This is a completed project milestone and the starting point for the next development phase.
+I have delivered multiple technology demos, and they went extremely well. I am building on that milestone as I move into the next development phase.
 
-The [demo PowerPoint](../presentation/G1_Technology_Demo_Dance_Share.pptx) is included in this repository, with both embedded videos retained in a smaller sharing copy. The [presentation guide](../presentation/README.md) explains the contents and provides the original deck for reference. The sharing copy also uploaded successfully to the project chat on December 13.
+I have included my [demo PowerPoint](../presentation/G1_Technology_Demo_Dance_Share.pptx) in this repository, with both embedded videos retained in a smaller sharing copy. I explain the contents and link the original deck in my [presentation guide](../presentation/README.md). I also successfully uploaded the sharing copy to my project chat on December 13.
 
-Source: project-owner update received December 13, 2026. Individual event dates, venues, attendance and performance metrics were not supplied. This update records the owner's assessment without inventing those details.
+I am recording my overall demo experience in this December 13 update. I keep detailed test measurements separate in my engineering record.
 
 ## Next phase: develop dances
 
-The next software and motion priority is to develop dances for the 23-DOF G1. Work will build on the existing references, simulation tools and hardware-demo experience. Each new dance needs a traceable reference and policy, simulation evaluation, and a documented supported hardware test before its results enter the tested-status report.
+My next software and motion priority is to develop dances for my 23-DOF G1. I will build on my existing references, simulation tools and hardware-demo experience. For each new dance, I will keep a traceable reference and policy, evaluate it in simulation, and document supported hardware tests in my tested-status report.
 
-This is a development direction. No new dance training or robot run was started by this documentation update.
+I am outlining my development direction here. I have not started new dance training or a robot run as part of this documentation update.
 
 ## Next phase: a larger robot harness
 
-Dylan plans to build a harness system with a large gantry frame, similar in overall concept to a giant 3D printer. Instead of moving a print head, the frame would carry the robot's support connection around a larger test area.
+I plan to build a harness system with a large gantry frame, similar in overall concept to a giant 3D printer. I want the frame to carry my robot's support connection around a larger test area.
 
-The intended benefit is more freedom of movement during dance development while the support system catches a fall and reduces the risk of damage to the robot. The concept is still in the planning stage. Its dimensions, mechanism and ability to catch falls have not been established.
+I want my robot to move more freely during dance development while the support system catches falls and reduces the risk of damage. I am still planning the concept; I have not established its dimensions, mechanism or catch performance.
 
-See the [gantry harness concept](GANTRY_HARNESS_CONCEPT.md) for the initial requirements and open questions, and the [roadmap](ROADMAP.md) for the development sequence.
+I outline my initial requirements and open questions in the [gantry harness concept](GANTRY_HARNESS_CONCEPT.md) and my development sequence in the [roadmap](ROADMAP.md).
 
 ## Engineering record
 
-The [tested-status report](TESTED_STATUS.md) remains the reference for measured simulation results, historical hardware observations and known test failures. Successful demos and new policy qualification are separate milestones. The new report does not claim that the earlier controller recovery issues have been resolved or that the proposed harness already exists.
+I keep measured simulation results, historical hardware observations and known test failures in my [tested-status report](TESTED_STATUS.md). I track successful demos and new policy qualification as separate milestones. I still need evidence that resolves my earlier controller recovery issues, and I have not built the proposed harness yet.

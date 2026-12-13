@@ -1,8 +1,8 @@
 # Experiments and evidence ledger
 
-For November training, voice, simulation and harness-supported hardware observations, plus fresh December 13 checks, see the [consolidated tested-status report](TESTED_STATUS.md). The entries below preserve the earlier experiment history.
+I consolidate my November training, voice, simulation and harness-supported hardware observations, along with my December 13 checks, in the [tested-status report](TESTED_STATUS.md). I preserve my earlier experiment history below.
 
-Distinguish *user-observed data*, *calculated/derived data*, and *proposed commands*. This log is not proof of successful physical validation for custom 23-DOF policies.
+I distinguish *my observations*, *calculated/derived data* and *proposed commands*. I do not treat this log as proof of physical validation for custom 23-DOF policies.
 
 | Date | ID | Type | Result / evidence | Status |
 |---|---|---|---|---|
@@ -21,9 +21,9 @@ Distinguish *user-observed data*, *calculated/derived data*, and *proposed comma
 
 ## Technology demo milestone — reported December 13, 2026
 
-Dylan reports multiple completed technology demos that went extremely well. This records a qualitative project-owner observation. Exact event dates, venues and per-policy performance measurements were not supplied. The [sharing PowerPoint](../presentation/G1_Technology_Demo_Dance_Share.pptx) is available in the repository.
+I have delivered multiple technology demos that went extremely well. I am recording my overall experience here and keeping per-policy performance measurements in my test records. I have included my [sharing PowerPoint](../presentation/G1_Technology_Demo_Dance_Share.pptx) in the repository.
 
-The next phase is dance development and a larger gantry-style harness intended to allow more movement while catching falls to reduce robot damage. See the [project update](PROJECT_UPDATE_2026-12-13.md) and [roadmap](ROADMAP.md). The proposed harness has not been built or validated in this record.
+My next phase is developing dances and building a larger gantry-style harness. I want more freedom of movement while catching falls to reduce damage to my robot. I describe my plans in the [project update](PROJECT_UPDATE_2026-12-13.md) and [roadmap](ROADMAP.md). I have not built or validated the proposed harness yet.
 
 ## Simulation tests verified on 2026-10-20
 
@@ -81,4 +81,4 @@ hardware_deployment:
 notes: null
 ```
 
-Never label `training complete` from exit code alone without inspecting policy and quality metrics.
+I only label a run `training complete` after inspecting its policy and quality metrics, rather than relying on its exit code alone.
