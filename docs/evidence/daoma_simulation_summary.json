@@ -1,0 +1,16 @@
+{
+  "task": "Unitree-G1-23Dof-Tracking-No-State-Estimation",
+  "motion": "motion.npz",
+  "checkpoint": "model_89999.pt",
+  "device": "cpu",
+  "n_frames": 6197,
+  "fps": 50.0,
+  "duration_s": 123.94,
+  "steps_run": 6197,
+  "finished": true,
+  "fell": false,
+  "fall_step": null,
+  "fall_time_s": null,
+  "mean_joint_err_rad": null,
+  "max_joint_err_rad": null
+}

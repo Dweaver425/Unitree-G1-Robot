@@ -2,21 +2,29 @@
 
 Research project for building a **reproducible 23-DOF motion-tracking pipeline** for Unitree G1 EDU dance motions: source/reference audit → retargeting → kinematic QA → reinforcement learning → simulation evaluation → reviewed real-robot tests.
 
-**Repository status (2026-10-20): Documentation and experimental sim2real comparison tools are present locally; private GitHub home: [Dweaver425/Unitree-G1-Robot](https://github.com/Dweaver425/Unitree-G1-Robot).** The project is **not a deployable robotics controller** at this stage.
+**Documentation updated December 13, 2026.** This repository records 23-DOF research, simulation tests, and later harness-supported hardware demonstrations. Start with the [tested-status report](docs/TESTED_STATUS.md) for results, dates, known failures and qualification limits.
 
-The [sim2real suite](tools/sim2real/README.md) includes 28 dance wrappers (two unavailable-policy stubs), an opt-in SSH robot workflow, and a CSV comparator. It depends on external local simulation and robot scripts and is not self-contained. Salsa short and full-duration simulation runs completed on 2026-10-20 but showed severe tilt; see [results](docs/SIMULATION_2026-10-20.md). Synthetic regression checks pass; these do not validate physical deployment. See the [review](docs/REVIEW_2026-10-20.md) for current findings and verification limits.
+**Demo presentation:** [smaller sharing copy, 7.6 MB](presentation/G1_Technology_Demo_Dance_Share.pptx), [original with embedded videos, 55.4 MB](presentation/G1_Technology_Demo_Dance.pptx), and [presentation notes](presentation/README.md). The clips distinguish simulation from physical robot footage.
 
-## Current milestone
+The November 23 stable handoff reports nine pretrained dances working with harness support, but end-of-dance release/freeze and app-control recovery remain unresolved. Plan on rebooting between recorded stable-build dance runs. Separately, the November 26 custom training queue reports **zero qualified commissioning prefixes**. These demonstrations do not make the custom pipeline a deployable robotics controller.
+
+The [sim2real suite](tools/sim2real/README.md) includes 28 dance wrappers (two unavailable-policy stubs), an opt-in SSH robot workflow, and a CSV comparator. It depends on external local simulation and robot scripts and is not self-contained. Salsa short and full-duration simulation runs completed on 2026-10-20 but showed severe tilt; see [results](docs/SIMULATION_2026-10-20.md). The [October review](docs/REVIEW_2026-10-20.md) is historical; [fresh offline check results](docs/TESTED_STATUS.md#fresh-offline-checks-december-13) include failures and Windows-specific limitations. None validates physical deployment.
+
+## Research milestones and later results
 
 - G1 factory dances operate successfully using manufacturer control; robot ROS2 telemetry has been recorded.
 - Observed 23 active body joints, `mode_machine=4`.
 - The `J_ShortDance13_SingleLadies` reference was converted from 29 DOF/120 Hz to 23 DOF/50 Hz and passed static integrity and joint-limit checks.
-- 23-DOF training initialized on RTX 5090 but is blocked on legacy W&B logging; retry with `--agent.logger tensorboard`.
+- Later Single Ladies training reached full nominal simulation completion, but deployment-limited evaluation failed; the November training queue still had zero qualified commissioning prefixes when stopped. See the [dated results](docs/TESTED_STATUS.md).
+- Daoma simulation completed 6,197 frames (123.94 s), with no fall reported in its saved summary. Later hardware demonstration records require harness support and reboot recovery.
+- Recorded voice tests include generated API audio and operator-confirmed robot-speaker playback; live recognition over music remains unverified.
 - Previous 29-DOF policies are historical experimental assets, **not compatible drop-in models** for this robot.
 
 ## Where to start
 
-- **[HANDOFF.md](HANDOFF.md)** — detailed state, paths, exact commands, timeline, troubleshooting and unresolved risks.
+- **[docs/TESTED_STATUS.md](docs/TESTED_STATUS.md)** — latest consolidated test history, qualification limits and December 13 check results.
+- **[presentation/README.md](presentation/README.md)** — demo downloads and presenting/upload notes.
+- **[HANDOFF.md](HANDOFF.md)** — historical October state, paths and commands; use the tested-status report for later observations.
 - **[docs/MOTION_CATALOG.md](docs/MOTION_CATALOG.md)** — available factory, existing, and online dance/reference motions, with provenance and compatibility cautions.
 - **[docs/ROADMAP.md](docs/ROADMAP.md)** — training/evaluation gates and next tasks.
 - **[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)** — observed experiment ledger and future run-record template.

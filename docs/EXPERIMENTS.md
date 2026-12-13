@@ -1,5 +1,7 @@
 # Experiments and evidence ledger
 
+For November training, voice, simulation and harness-supported hardware observations, plus fresh December 13 checks, see the [consolidated tested-status report](TESTED_STATUS.md). The entries below preserve the earlier experiment history.
+
 Distinguish *user-observed data*, *calculated/derived data*, and *proposed commands*. This log is not proof of successful physical validation for custom 23-DOF policies.
 
 | Date | ID | Type | Result / evidence | Status |

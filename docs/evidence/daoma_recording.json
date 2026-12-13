@@ -1,0 +1,12 @@
+{
+  "mode": "MuJoCo trained-policy simulation captured in WSL",
+  "frames": 3718,
+  "fps": 30,
+  "duration_seconds": 123.93333333333334,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "source": "https://github.com/awsdkk/Unitree_g1_23dof_Training_Template/tree/10254bffe3e2527da7f7669fbb5a6c2a97b1eb43/models/g1_23dof/daoma_23dof_gmr",
+  "robot_connections": false
+}
