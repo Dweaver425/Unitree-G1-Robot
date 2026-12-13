@@ -32,4 +32,4 @@ I keep measured simulation results, historical hardware observations and known t
 
 ## My environment audit
 
-I checked my actual Windows project files, WSL runtime, saved training records and RTX 5090 setup. My [workspace map](WORKSPACE_MAP.md) records the current locations, installed versions and offline test results. I could not authenticate to the live Mac, so I identify its locally preserved files as snapshots.
+I checked my actual Windows project files, WSL runtime, saved training records and RTX 5090 setup. My [workspace map](WORKSPACE_MAP.md) records the current locations, installed versions and offline test results. My Mac workspace is the Shared Documents project folder that I also access from Windows. I inspected those shared files; I have not verified the running Mac environment or its installed packages.

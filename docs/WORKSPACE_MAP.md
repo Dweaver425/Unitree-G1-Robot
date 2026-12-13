@@ -2,9 +2,9 @@
 
 I checked these files and environments on December 13, 2026. I use this page as my current environment reference; my October handoffs and runbooks preserve earlier states.
 
-## My Windows project and published repository
+## My shared Mac/Windows project and published repository
 
-My Windows project root is:
+My Mac workspace is my Shared Documents project folder. I also access it from Windows at:
 
 ```text
 C:\Users\Dylan\Shared Documents\Projects\G1 Robot
@@ -17,7 +17,7 @@ C:\Users\Dylan\Shared Documents\Projects\G1 Robot
 | `g1-dance-sim2real/tests/` | My offline trial/session tests using fake transport. |
 | `g1-dance-sim2real/logs/dance23/` | My recorded evaluations, training queue state and qualification reports. |
 | `scripts/dance_runner.py` | My shared nine-dance launcher; individual dance scripts wrap this runner. |
-| `demo_v2/` | My local Mac-derived voice app, read-only inspection helpers, motion screens, tests, simulation capture tools and stable snapshot. |
+| `demo_v2/` | My shared-workspace voice app, read-only inspection helpers, motion screens, tests, simulation capture tools and stable snapshot. |
 | `demo_v2/presentation/` | My working sharing PowerPoint and associated demo media. I removed the original large working deck after creating the sharing copy. |
 | `archives/imports/g1_mac_mirror.tgz` | My preserved mirror archive, containing 143 regular files. It includes pipeline, documentation and logging records; it is not a live Mac inventory. |
 | `archives/github-docs-2026-12-13/` | The clean publication checkout I use for the recent GitHub updates, preserving the original checkout's uncommitted work. |
@@ -81,17 +81,17 @@ I read the actual saved queue state from the Windows project's `g1-dance-sim2rea
 
 I started WSL to read these records and run offline tests. I did not restart the training queue, launch a simulation dance or contact the robot.
 
-## My Mac files and verification limit
+## My Mac workspace and runtime verification
 
-My recorded Mac project path is:
+My Mac workspace is the Shared Documents project folder, which I access here through the Windows path shown above. I confirmed this workspace identity in my December 13 project update. I use the inspected shared source files as my project files, rather than labeling them as an old Mac snapshot.
 
-```text
-/Users/dylanweaver/Documents/Projects/G1 Robot
-```
+My shared source contains the nine-dance runner, thin per-dance wrappers, `demo_v2/realtime_chat.py`, inspection helpers and the November 23 stable snapshot. My voice app uses the Mac microphone and can route playback locally or through SSH; its source explicitly has no motor control.
 
-My local Mac-derived source contains the nine-dance shared runner, thin per-dance wrappers, `demo_v2/realtime_chat.py`, inspection helpers and the November 23 stable snapshot. My voice app uses the Mac microphone and can route playback locally or through SSH; its source explicitly has no motor control.
+My older handoffs record `/Users/dylanweaver/Documents/Projects/G1 Robot` as a Mac-side path. I retain that as historical context, rather than assuming it is the current path to Shared Documents on the Mac.
 
-I could see my identified Mac online through the existing network connection, but a read-only SSH attempt using an existing trusted host entry failed authentication. I did not inspect its live filesystem or package versions. I therefore treat the local source and mirror as snapshots, not proof of the live Mac's current state. Of the mirror archive's 143 regular files with corresponding local paths, 132 matched the current local bytes and 11 differed.
+I have inspected the shared files, but I have not checked the running Mac environment, installed packages, microphone or audio devices in this audit. A direct SSH attempt failed authentication; that limits runtime verification, not access to my shared project source.
+
+My `archives/imports/g1_mac_mirror.tgz` is a separate historical archive. Of its 143 regular files with corresponding shared-workspace paths, 132 matched the current bytes and 11 differed. I keep that archive distinction separate from my current Shared Documents workspace.
 
 ## My fresh offline test results in WSL
 

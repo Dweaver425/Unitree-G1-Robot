@@ -6,7 +6,7 @@ I refreshed my documentation on December 13, 2026 after delivering multiple tech
 
 I verified the Windows working project, native WSL runtime and RTX 5090 on December 13. In WSL, all 36 pipeline tests and all 42 trial/session tests pass. My legacy comparison suite still has one failing test and one shell-syntax error against the modified local files. The Windows results below remain a record of that earlier host-specific run.
 
-I also verified my actual saved queue JSON: 26 dance entries, `stopped_by_stop_flag`, no active operation, zero qualified prefixes, and a November 26 2:30:29 AM Eastern stop acknowledgment. I could not authenticate to my online Mac, so I have verified local Mac-derived snapshots rather than its live files. I document the paths, installed versions and differences in my [workspace map](WORKSPACE_MAP.md).
+I also verified my actual saved queue JSON: 26 dance entries, `stopped_by_stop_flag`, no active operation, zero qualified prefixes, and a November 26 2:30:29 AM Eastern stop acknowledgment. My Mac workspace is the Shared Documents project folder accessible here on Windows, so my source-file checks cover that shared workspace. I have not verified the running Mac environment or its installed packages. I document the paths, installed versions and differences in my [workspace map](WORKSPACE_MAP.md).
 
 ## My latest update
 

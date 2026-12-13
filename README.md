@@ -30,7 +30,7 @@ I have added my [harness-supported dance demo (32.14 s)](presentation/videos/IMG
 
 ## Where to start
 
-- **[My workspace map](docs/WORKSPACE_MAP.md)** — verified Windows/WSL/RTX 5090 paths, Mac verification limits and environment-specific tests.
+- **[My workspace map](docs/WORKSPACE_MAP.md)** — my shared Mac/Windows workspace, native WSL/RTX 5090 paths and environment-specific tests.
 
 - **[Latest project update](docs/PROJECT_UPDATE_2026-12-13.md)** — successful demos and the next development phase.
 - **[Gantry harness concept](docs/GANTRY_HARNESS_CONCEPT.md)** — the proposed testing frame, its goals and open design decisions.
@@ -46,14 +46,14 @@ I have added my [harness-supported dance demo (32.14 s)](presentation/videos/IMG
 
 ## My project environments
 
-I keep separate working copies for training, demo operation and documentation. I verified my Windows/WSL files and RTX 5090 on December 13; my live Mac files could not be checked because SSH authentication was denied.
+My Mac workspace is the Shared Documents project folder, which I also access from Windows. I use a separate native WSL training/runtime directory and a separate GitHub publication checkout. I verified the shared project files, WSL files and RTX 5090 on December 13; I have not checked the running Mac environment or its installed package versions.
 
 | Environment | What I use it for | Verified files / status |
 | --- | --- | --- |
-| Windows project | My local pipeline tools, saved qualification results, Mac-derived demo files and presentations | `g1-dance-sim2real/tools/dance23/`, `g1-dance-sim2real/tests/`, `scripts/`, `demo_v2/` and the stopped queue records are present. |
+| Shared Mac/Windows project | My pipeline tools, saved qualification results, demo files and presentations | `g1-dance-sim2real/tools/dance23/`, `g1-dance-sim2real/tests/`, `scripts/`, `demo_v2/` and the stopped queue records are present. |
 | WSL2 Ubuntu 24.04 | My native Unitree runtime, generated references, training runs and deployment bundles | `~/projects/G1 Robot/unitree_rl_mjlab/` exists at Git commit `1425b15`, with local generated/untracked assets. My newer pipeline tools execute from the Windows project mounted under `/mnt/c/`. |
 | RTX 5090 | My training GPU, accessed from Windows and WSL on the same PC | NVIDIA GeForce RTX 5090, 32,607 MiB reported memory, driver 621.47. My training environment uses Python 3.11.17, MJLab 1.2.0, MuJoCo/MuJoCo Warp 3.5.0, Warp 1.12.0 and Torch 2.14.1. |
-| Mac | My documented demo/operator workflow: microphone, voice app and SSH dance launchers | I can inspect the local Mac-derived files and preserved mirror. I have not verified that the live Mac still matches those copies. |
+| Mac | My demo/operator workflow: microphone, voice app and SSH dance launchers | My workspace is the Shared Documents project folder, accessible here on Windows. I inspected those shared source files; Mac runtime/package verification remains separate. |
 | GitHub | My published documentation, comparison tools, presentation and selected videos | This checkout is a curated subset of my working project, not a full synchronized copy of the Windows, WSL or Mac directories. |
 
 I describe the actual paths, environment differences, source evidence and current test results in my [workspace map](docs/WORKSPACE_MAP.md). My older [handoff](HANDOFF.md) records historical setup details.
