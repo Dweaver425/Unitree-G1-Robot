@@ -1,5 +1,7 @@
 # Simulation and telemetry comparison
 
+I document this published legacy comparison suite here. My original working checkout also contains local changes that disable the legacy 29-joint physical path, plus a newer `tools/dance23/` pipeline that is not published in this checkout. I record those differences and current WSL test results in my [workspace map](../../docs/WORKSPACE_MAP.md).
+
 Default execution is simulation only. No SSH/SCP command runs unless `--robot`
 is explicitly supplied. A completed script does not establish stable motion.
 

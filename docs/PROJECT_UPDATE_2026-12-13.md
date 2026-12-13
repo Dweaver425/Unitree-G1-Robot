@@ -29,3 +29,7 @@ I outline my initial requirements and open questions in the [gantry harness conc
 ## Engineering record
 
 I keep measured simulation results, historical hardware observations and known test failures in my [tested-status report](TESTED_STATUS.md). I track successful demos and new policy qualification as separate milestones. I still need evidence that resolves my earlier controller recovery issues, and I have not built the proposed harness yet.
+
+## My environment audit
+
+I checked my actual Windows project files, WSL runtime, saved training records and RTX 5090 setup. My [workspace map](WORKSPACE_MAP.md) records the current locations, installed versions and offline test results. I could not authenticate to the live Mac, so I identify its locally preserved files as snapshots.

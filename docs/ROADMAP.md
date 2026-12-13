@@ -2,6 +2,8 @@
 
 I updated this roadmap on December 13, 2026 after delivering multiple technology demos that went extremely well. I am now focusing on developing dances and building a larger gantry-style harness for more flexible supported testing.
 
+I verified my actual Windows/WSL/RTX 5090 layout and current offline test results in my [workspace map](WORKSPACE_MAP.md). My Mac-derived files remain snapshots until I can authenticate to the live Mac.
+
 ## Completed milestones
 
 - [x] I delivered technology demos that went extremely well.

@@ -1,5 +1,7 @@
 # Tools
 
+I distinguish this published comparison-tool subset from my newer local `tools/dance23/` pipeline in my [workspace map](../docs/WORKSPACE_MAP.md). The newer pipeline is present in my Windows working checkout and executes through WSL; it is not included in this publication checkout.
+
 ## `sim2real/` — per-dance sim → robot → compare test suite
 
 Runs one dance in MuJoCo with the exported ONNX policy (sim log), optionally
@@ -27,14 +29,14 @@ Notes:
   `sim2real/README.md` before using `--robot`.
 - Logs land in `g1-dance-sim2real/logs/sim2real/` (gitignored).
 
-## Future tools (not yet ported)
+## Earlier proposed tools and newer local pipeline
 
 This directory holds no unreviewed physical control scripts. Existing work is
 under `mjlab-upstream`, `unitree_rl_mjlab`, `g1-moves`, the Mac source tree
 and the G1's onboard directories. **Do not copy old physical motor-command
 scripts into this new project without an explicit audit.**
 
-Suggested, separately reviewed additions:
+I retain the following earlier proposed names for context. Several corresponding capabilities now exist under my local `tools/dance23/`, including `references.py`, `train.py`, `evaluate.py`, `export_bundle.py`, `validate_export.py` and `session23.py`; I have not published that entire source tree here. Earlier proposed names:
 
 - `audit_motion.py`: read-only NPZ/CSV schema, quaternion, joint mapping, model limits, accelerations, hashes.
 - `retarget_29_to_23.py`: verified name-based mapping, root-frame conversion, output manifest, leave original untouched.

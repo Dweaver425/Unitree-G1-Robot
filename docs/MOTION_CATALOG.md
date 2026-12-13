@@ -1,5 +1,7 @@
 # Unitree G1 EDU 23-DOF: public dance / motion catalogue
 
+I preserve this document as a historical record. I use my [December 13 workspace map](WORKSPACE_MAP.md) and [tested status](TESTED_STATUS.md) for the current environment and later results.
+
 Updated: 2026-10-19. This is a curated, verified snapshot of public collections, **not a claim to enumerate every G1 dance on the internet**.
 
 **Target robot:** G1 EDU with `mode_machine=4`, 23 active body joints. Training target: official `Unitree-G1-23Dof-Tracking-No-State-Estimation`, 50 Hz. Treat every external motion/policy as unverified for physical execution until separately validated.

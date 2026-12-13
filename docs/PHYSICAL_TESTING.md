@@ -1,5 +1,7 @@
 # Supervised trial and log capture runbook
 
+I preserve this document as a historical record. I use my [December 13 workspace map](WORKSPACE_MAP.md) and [tested status](TESTED_STATUS.md) for the current environment and later results. My modified local legacy physical runner now refuses the 29-joint path for the confirmed 23-DOF robot; I do not use this older runbook as the current 23-DOF commissioning procedure.
+
 These are scripts to prepare a later approved trial, not evidence of deployment
 readiness. No physical trial was run to validate this workflow. Current Salsa
 simulation falls; exact policy action/observation semantics, model compatibility

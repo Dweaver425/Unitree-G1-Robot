@@ -1,5 +1,7 @@
 # Unitree G1 EDU Dance — Project Handoff
 
+I preserve this document as a historical record. I use my [December 13 workspace map](docs/WORKSPACE_MAP.md) and [tested status](docs/TESTED_STATUS.md) for the current environment and later results.
+
 > Historical snapshot from 2026-10-19. Current private repository:
 > [Unitree-G1-Robot](https://github.com/Dweaver425/Unitree-G1-Robot).
 > Later verified changes: [review](docs/REVIEW_2026-10-20.md) and

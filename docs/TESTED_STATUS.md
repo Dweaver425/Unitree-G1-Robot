@@ -2,6 +2,12 @@
 
 I refreshed my documentation on December 13, 2026 after delivering multiple technology demos that went extremely well. My latest detailed controller/hardware handoff remains November 23, and my offline training stop record is November 26. I keep these workstreams separate. I have not connected to the robot, issued motor commands, started training or rehearsed hardware as part of this documentation update.
 
+## My current cross-environment audit
+
+I verified the Windows working project, native WSL runtime and RTX 5090 on December 13. In WSL, all 36 pipeline tests and all 42 trial/session tests pass. My legacy comparison suite still has one failing test and one shell-syntax error against the modified local files. The Windows results below remain a record of that earlier host-specific run.
+
+I also verified my actual saved queue JSON: 26 dance entries, `stopped_by_stop_flag`, no active operation, zero qualified prefixes, and a November 26 2:30:29 AM Eastern stop acknowledgment. I could not authenticate to my online Mac, so I have verified local Mac-derived snapshots rather than its live files. I document the paths, installed versions and differences in my [workspace map](WORKSPACE_MAP.md).
+
 ## My latest update
 
 As of December 13, I have delivered multiple technology demos, and they went extremely well. I am recording this as a successful demonstration milestone. I keep individual policy results and controller fixes tied to their own test evidence.
@@ -67,7 +73,7 @@ My offline checks used Windows PowerShell and Python 3.12.10 against my local wo
 | Original presentation package | ZIP CRC check, all XML parsing and all internal relationship targets passed. Five slides and two embedded MP4s. |
 | Sharing presentation package | Package integrity passed; only the two MP4 payloads changed. PowerPoint opened and rendered all five slides; each render was visually inspected. Embedded playback was not interactively tested. See [presentation notes](../presentation/README.md). |
 
-My regression results still include failures. I have not changed source/controller code as part of this documentation update. I need to rerun platform-dependent tests in their documented WSL environment before treating the pipeline as qualified.
+My regression results still include failures. I have not changed source/controller code as part of this documentation update. I subsequently reran these suites in WSL; the results and remaining legacy-suite failures appear in my [workspace map](WORKSPACE_MAP.md). Passing unit tests does not qualify a policy for hardware.
 
 ## Source records consulted
 
