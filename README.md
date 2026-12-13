@@ -6,6 +6,8 @@ I am building a **reproducible 23-DOF motion-tracking pipeline** for Unitree G1 
 
 I describe my progress in the [latest project update](docs/PROJECT_UPDATE_2026-12-13.md), [development roadmap](docs/ROADMAP.md), and [gantry harness concept](docs/GANTRY_HARNESS_CONCEPT.md). I keep historical measurements, known failures and qualification limits in my [tested-status report](docs/TESTED_STATUS.md).
 
+**[My voice chatbot](demo_v2/README.md)** uses my Mac microphone and plays replies through the Mac or G1 speaker. I included the [Python script](demo_v2/realtime_chat.py), setup instructions and offline tests.
+
 **Demo presentation:** [current sharing PowerPoint, 7.6 MB](presentation/G1_Technology_Demo_Dance_Share.pptx), [original with embedded videos, 55.4 MB](presentation/G1_Technology_Demo_Dance.pptx), and [presentation notes](presentation/README.md). I label the clips to distinguish simulation from physical robot footage.
 
 The successful demos are my latest project milestone. My detailed engineering records still describe November 23 control handoff/recovery limitations and a November 26 custom training queue with **zero qualified commissioning prefixes**. I track individual policy qualification and unresolved controller issues separately in my [dated test history](docs/TESTED_STATUS.md).
@@ -54,7 +56,7 @@ My Mac workspace is the Shared Documents project folder, which I also access fro
 | WSL2 Ubuntu 24.04 | My native Unitree runtime, generated references, training runs and deployment bundles | `~/projects/G1 Robot/unitree_rl_mjlab/` exists at Git commit `1425b15`, with local generated/untracked assets. My newer pipeline tools execute from the Windows project mounted under `/mnt/c/`. |
 | RTX 5090 | My training GPU, accessed from Windows and WSL on the same PC | NVIDIA GeForce RTX 5090, 32,607 MiB reported memory, driver 621.47. My training environment uses Python 3.11.17, MJLab 1.2.0, MuJoCo/MuJoCo Warp 3.5.0, Warp 1.12.0 and Torch 2.14.1. |
 | Mac | My demo/operator workflow: microphone, voice app and SSH dance launchers | My workspace is the Shared Documents project folder, accessible here on Windows. I inspected those shared source files; Mac runtime/package verification remains separate. |
-| GitHub | My published documentation, comparison tools, presentation and selected videos | This checkout is a curated subset of my working project, not a full synchronized copy of the Windows, WSL or Mac directories. |
+| GitHub | My published documentation, voice chatbot, comparison tools, presentation and selected videos | This checkout is a curated subset of my working project, not a full synchronized copy of the Windows, WSL or Mac directories. |
 
 I describe the actual paths, environment differences, source evidence and current test results in my [workspace map](docs/WORKSPACE_MAP.md). My older [handoff](HANDOFF.md) records historical setup details.
 

@@ -33,7 +33,7 @@ I successfully uploaded the smaller sharing copy to my project chat on December 
 
 I use the simulation clip as my fallback demonstration and keep its simulation label visible. I use the historical harness-supported footage to illustrate my progress while explaining the unresolved handoff/recovery issue.
 
-For a live voice session, I use my separately maintained local demo app and check microphone permissions, audio output and network/API access before presenting. Default feedback protection pauses microphone capture during replies. Interruption requires the app's barge-in option and suitable audio setup. Voice chat provides no motor control or hardware emergency stop.
+For a live voice session, I use my [Realtime voice chatbot](../demo_v2/README.md) and check microphone permissions, audio output and network/API access before presenting. Default feedback protection pauses microphone capture during replies. Interruption requires the app's barge-in option and suitable audio setup. Voice chat provides no motor control or hardware emergency stop.
 
 For live hardware rehearsals, I need an operator, harness/support and my robot's independent stop procedure. The latest stable handoff requires power cycling between dances after release. A slide or software holding message does not establish balanced standing.
 

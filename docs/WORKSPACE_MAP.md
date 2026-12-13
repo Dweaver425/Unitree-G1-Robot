@@ -22,7 +22,7 @@ C:\Users\Dylan\Shared Documents\Projects\G1 Robot
 | `archives/imports/g1_mac_mirror.tgz` | My preserved mirror archive, containing 143 regular files. It includes pipeline, documentation and logging records; it is not a live Mac inventory. |
 | `archives/github-docs-2026-12-13/` | The clean publication checkout I use for the recent GitHub updates, preserving the original checkout's uncommitted work. |
 
-My published GitHub repository contains the documentation, older comparison suite, presentation and selected videos. It does not contain every local pipeline source, model, environment or captured log. I distinguish published files from local-only paths in this map rather than treating all working copies as synchronized.
+My published GitHub repository contains my [voice chatbot and its offline tests](../demo_v2/README.md), the documentation, older comparison suite, presentation and selected videos. It does not contain every local pipeline source, model, environment or captured log. I distinguish published files from local-only paths in this map rather than treating all working copies as synchronized.
 
 ## My WSL and RTX 5090 training environment
 
