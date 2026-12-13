@@ -1,6 +1,12 @@
 # Tested project status
 
-Documentation refreshed December 13, 2026. The latest recorded hardware dance state is November 23; the offline training stop record is November 26. These dates describe different workstreams. No robot connection, motor command, new training run or fresh hardware rehearsal occurred during this documentation update.
+Documentation refreshed December 13, 2026. The latest project-owner update reports multiple technology demos that went extremely well. The latest detailed controller/hardware handoff remains November 23; the offline training stop record is November 26. These dates describe different workstreams. No robot connection, motor command, new training run or fresh hardware rehearsal occurred during this documentation update.
+
+## Latest project-owner update
+
+On December 13, Dylan reported that he has delivered multiple technology demos and that they went extremely well. This adds a successful demonstration milestone. Specific event dates and quantitative measurements were not supplied, so this report does not assign new pass results to individual policies or controller fixes.
+
+Next priorities are developing dances and building a larger gantry-style harness, inspired by a giant 3D printer, to let the robot move more freely while catching falls to reduce damage during testing. The harness is planned and has no construction or catch-test evidence yet. See the [project update](PROJECT_UPDATE_2026-12-13.md) and [concept note](GANTRY_HARNESS_CONCEPT.md).
 
 ## Evidence and interpretation
 
@@ -21,6 +27,7 @@ Documentation refreshed December 13, 2026. The latest recorded hardware dance st
 | Realtime voice, November 18–23 records | Session configuration, text-triggered audio and synthetic-speech response | Service tests returned generated audio. Later operator confirmation records robot-speaker playback after a stale audio process released the device. Full live microphone/reply flow was not freshly verified here. |
 | Song cancellation | Local playback/stop path | Local cancellation path tested. Live voice recognition over music remains unconfirmed. Voice chat sends no motor commands and provides no robot emergency stop. |
 | Limited training queue, November 19–26 | Fresh constrained holdouts, checkpoint/hash checks | Single Ladies, StepTouch and DWG attempts remained needs_more_training. StepTouch holdouts: 1.28/3.00/1.54 seconds for seeds 42/0/7. DWG: 1.36/3.00/3.00 seconds for its deterministic-start stage. Qualified commissioning prefixes remained zero. |
+| Tech demos, reported December 13 | Project owner reports multiple completed technology demos | Dylan reports they went extremely well. Qualitative demonstration milestone; individual dates, metrics and new controller qualification results were not supplied. |
 | Offline queue stop, November 26 | Stop flag and process reconciliation | Record states preparation stopped, no remaining training/evaluation process, checkpoints preserved. No new training is authorized by this documentation task. |
 
 The November 22 handoff claimed recovery was fixed, but the later November 23 stable handoff again requires rebooting between dances. This document uses the later, more restrictive observation. The notes disagree about the root cause, so no root-cause conclusion is promoted. A task name containing “No-State-Estimation” does not by itself establish the controller's balancing behavior.

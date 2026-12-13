@@ -1,69 +1,48 @@
-# Research roadmap and acceptance gates
+# Development roadmap
 
-**Current primary blocker:** 100-iteration Single Ladies training exits **before first iteration** due to incompatible W&B/Pydantic settings. Retry with `--agent.logger tensorboard` using the pinned environment and WSL CUDA driver library path in `../HANDOFF.md`.
+Updated December 13, 2026. Multiple technology demos have been completed and, according to Dylan, went extremely well. The project now moves toward developing dances and building a larger gantry-style harness for more flexible supported testing.
 
-## Phase 0 — Repository and environment provenance
+## Completed milestones
 
-- [x] Create a **new** private GitHub repository separate from existing upstream clones: `Dweaver425/Unitree-G1-Robot`.
-- [ ] Review and document institute/robot ownership and permitted publication level.
-- [ ] Capture upstream repository URLs, exact Git SHAs, dirty working tree state, Python versions, package freeze, GPU/driver version (without secrets).
-- [ ] Confirm no raw binaries/secrets are accidentally tracked; add code, source manifests, fixtures after explicit review.
+- [x] Deliver technology demos with a very positive outcome, as reported by the project owner.
+- [x] Publish the demo PowerPoint, including a smaller sharing copy with both videos.
+- [x] Consolidate the available test history, measured results and known limitations in the [tested-status report](TESTED_STATUS.md).
 
-**Gate:** reviewed source/documentation repository with traceable external dependencies and excluded raw assets.
+These checkmarks describe project milestones. Policy qualification remains tied to each exact policy, controller and test result.
 
-## Phase 1 — Single Ladies smoke training
+## 1. Develop dances for the 23-DOF robot
 
-- [x] Choose 120 Hz FK NPZ source, inspect 29 joint names.
-- [x] Create 23-DOF CSV with correct named axes and WXYZ→XYZW root quaternion.
-- [x] Convert to 50-Hz Unitree NPZ via official `csv_to_npz.py`.
-- [x] Check finite values, quaternion norms, joint position limits, root-height envelope.
-- [ ] Run `100` iterations on `512` envs with `--agent.logger tensorboard`.
-- [ ] Verify `model_*.pt`, TensorBoard events, CLI and parameters, final exit code and iteration counts.
-- [ ] Inspect training for fall rate, episode length, metrics trends, no NaN or unintended resets.
+- [ ] Select the next dance references and define the intended motion and evaluation goals.
+- [ ] Confirm provenance, joint mapping and compatibility with the 23-DOF controller.
+- [ ] Develop or train the required policies and preserve the configurations/checkpoints.
+- [ ] Evaluate complete motions in simulation, including entry, exit and controller limits.
+- [ ] Record supported hardware trials and compare actual behavior with the reference.
+- [ ] Update the motion catalogue and test history for each completed attempt.
 
-**Gate:** reproducible training, logs and usable evaluation checkpoint; no physical actuation.
+A successful nominal simulation does not replace deployment-limited evaluation or a reviewed hardware result. The earlier custom training queue stopped on November 26 with zero qualified commissioning prefixes. This roadmap does not restart that queue.
 
-## Phase 2 — Reference physical feasibility
+## 2. Design and build the gantry harness
 
-- [ ] Confirm correct root/body frames and height, joint order and foot locations.
-- [ ] Analyze joint acceleration/jerk and requested velocities against calibrated robot/controller constraints.
-- [ ] Check self collisions, ground penetration, foot contacts, slip and CoM support in 23-DOF simulation.
-- [ ] Verify smooth initial pose/entry/exit and stable stationary transitions.
+- [ ] Define the test-area size, travel, clearance and intended fall-support behavior.
+- [ ] Select the support/carriage approach and document how it will follow the robot.
+- [ ] Resolve frame, attachment and fall-arrest design requirements.
+- [ ] Build the frame and harness system.
+- [ ] Verify the support/catch behavior before relying on it during dance testing.
+- [ ] Document recovery, inspection and trial-record procedures.
 
-**Gate:** documented feasible reference and training assumptions; **not a physical-safety certificate**.
+The concept resembles a giant 3D-printer gantry carrying the robot's support connection. The goal is to allow more movement and catch falls to reduce damage. It is a planned system, not an already validated capability. See the [concept note](GANTRY_HARNESS_CONCEPT.md).
 
-## Phase 3 — Full policy training/evaluation
+## 3. Integrate the next supported test workflow
 
-- [ ] Select iteration budget based on actual convergence, not a fixed 100/1,000 iterations.
-- [ ] Reproducible random seeds, settings, loss/reward curves, training steps per second and checkpoint provenance.
-- [ ] Holdout evaluation: full-motion completion, reference-to-actual position/orientation error, joint tracking RMSE, falls, foot slip, self collisions, relative state drift, perturbation robustness; compare multiple seeds.
-- [ ] Save configs/plots and simulator video; do not select a policy only by reward score.
+- [ ] Establish the usable motion envelope of the completed support system.
+- [ ] Recheck control ownership, dance completion, stopping and app-control recovery.
+- [ ] Begin with reviewed motions within that envelope and record when support carries load.
+- [ ] Preserve each attempt's results, including failed trials, and publish the reviewed summary.
 
-**Gate:** explicit quantitative simulation acceptance thresholds agreed before evaluating physical hardware.
+The November 23 stable-build records require harness support and reboot recovery between dances. The December demo success report does not supply a new controller recovery test; retain those historical limits until newer evidence supersedes them.
 
-## Phase 4 — Multi-dance catalogue and batch processing
+## Continuing research gates
 
-- [ ] Inventory existing 28 G1 Moves sources, third-party 23-DOF NPZs and dataset license records.
-- [ ] Write read-only source auditors with SHA-256, FPS, frame/DOF schema, model version and provenance.
-- [ ] Automate 29→23 conversion **by confirmed joint name mapping**, FK rebuild and QA; stop per-asset on failure.
-- [ ] Isolated sequential/queued training on RTX 5090, resumable status manifest, independent logs and model artefacts.
-- [ ] Mark attempts as `source_verified`, `retargeted`, `qa_pass`, `train_pass`, `eval_pass`, `sim2sim_pass`, `physical_reviewed`, `physical_tested` rather than a single `success` flag.
+Reference feasibility, exact observation/action semantics, export parity and deployment-limited simulation remain requirements for new policies. Hardware trials also need an operator, suitable support and verified stop/recovery procedures. See [physical testing](PHYSICAL_TESTING.md), [safety and data](SAFETY_AND_DATA.md), and the [test report](TESTED_STATUS.md).
 
-## Phase 5 — Deployment parity / sim-to-sim
-
-- [ ] Inspect actual actor ONNX input/output signature, step index/time input, normalizer, ordered 124-D observation fields.
-- [ ] Match the exact 23 joint IDs, action scaling/offset and bias applied during training; do not mistake raw actions for position targets.
-- [ ] Validate policy checkpoint vs exported ONNX on identical observations **across a trajectory**.
-- [ ] Integrate manufacturer's 23-DOF deployment controller into `unitree_mujoco` and confirm 50-Hz timing.
-- [ ] Stress test disconnections, saturated actions, sensor/latency anomalies and safe controller exit/standing recovery.
-
-**Gate:** reproducible sim-to-sim trial and documented abort procedures.
-
-## Phase 6 — Real G1 evaluation (approval required)
-
-- [ ] Document individual permission from robot owner/operator, manufacturer-approved mode transitions, physical support, exclusion zone, spotter and emergency stop.
-- [ ] Start with approved least-complex policies after controlled simulator tests; telemetry collection passive and time-aligned.
-- [ ] Compare against actual synchronized reference commands, not raw ROM factory dance telemetry alone.
-- [ ] Keep trial-level stop triggers, observations, logs, photos/videos and failure reports in access-controlled storage.
-
-**Gate:** measured real-world performance with incident-free, documented oversight — not an unattended autonomous routine.
+The previous roadmap's opening W&B blocker described October work. Later records show training and nominal evaluation progressed beyond it; it is no longer the current project summary. Earlier milestones and unsuccessful attempts remain in the [experiment ledger](EXPERIMENTS.md) and [historical handoff](../HANDOFF.md).

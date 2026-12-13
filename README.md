@@ -2,15 +2,20 @@
 
 Research project for building a **reproducible 23-DOF motion-tracking pipeline** for Unitree G1 EDU dance motions: source/reference audit → retargeting → kinematic QA → reinforcement learning → simulation evaluation → reviewed real-robot tests.
 
-**Documentation updated December 13, 2026.** This repository records 23-DOF research, simulation tests, and later harness-supported hardware demonstrations. Start with the [tested-status report](docs/TESTED_STATUS.md) for results, dates, known failures and qualification limits.
+**Project update — December 13, 2026:** Dylan has delivered multiple technology demos and reports that they went extremely well. The next phase focuses on developing dances and building a larger gantry-style robot harness, inspired by the motion frame of a giant 3D printer. The goal is to give the robot more freedom to move during testing while catching falls to reduce the risk of damage.
 
-**Demo presentation:** [smaller sharing copy, 7.6 MB](presentation/G1_Technology_Demo_Dance_Share.pptx), [original with embedded videos, 55.4 MB](presentation/G1_Technology_Demo_Dance.pptx), and [presentation notes](presentation/README.md). The clips distinguish simulation from physical robot footage.
+Read the [latest project update](docs/PROJECT_UPDATE_2026-12-13.md), [development roadmap](docs/ROADMAP.md), and [gantry harness concept](docs/GANTRY_HARNESS_CONCEPT.md). The [tested-status report](docs/TESTED_STATUS.md) records historical measurements, known failures and qualification limits.
 
-The November 23 stable handoff reports nine pretrained dances working with harness support, but end-of-dance release/freeze and app-control recovery remain unresolved. Plan on rebooting between recorded stable-build dance runs. Separately, the November 26 custom training queue reports **zero qualified commissioning prefixes**. These demonstrations do not make the custom pipeline a deployable robotics controller.
+**Demo presentation:** [current sharing PowerPoint, 7.6 MB](presentation/G1_Technology_Demo_Dance_Share.pptx), [original with embedded videos, 55.4 MB](presentation/G1_Technology_Demo_Dance.pptx), and [presentation notes](presentation/README.md). The clips distinguish simulation from physical robot footage.
+
+The successful demos are the latest project milestone. Detailed engineering records still describe November 23 control handoff/recovery limitations and a November 26 custom training queue with **zero qualified commissioning prefixes**. The new demo report does not provide new per-policy qualification results or establish that those issues are resolved; see the [dated test history](docs/TESTED_STATUS.md).
 
 The [sim2real suite](tools/sim2real/README.md) includes 28 dance wrappers (two unavailable-policy stubs), an opt-in SSH robot workflow, and a CSV comparator. It depends on external local simulation and robot scripts and is not self-contained. Salsa short and full-duration simulation runs completed on 2026-10-20 but showed severe tilt; see [results](docs/SIMULATION_2026-10-20.md). The [October review](docs/REVIEW_2026-10-20.md) is historical; [fresh offline check results](docs/TESTED_STATUS.md#fresh-offline-checks-december-13) include failures and Windows-specific limitations. None validates physical deployment.
 
 ## Research milestones and later results
+
+- Multiple technology demos completed with an extremely positive outcome, reported by Dylan on December 13.
+- Next priorities: develop dances and design/build the larger gantry harness for more flexible, supported testing.
 
 - G1 factory dances operate successfully using manufacturer control; robot ROS2 telemetry has been recorded.
 - Observed 23 active body joints, `mode_machine=4`.
@@ -21,6 +26,9 @@ The [sim2real suite](tools/sim2real/README.md) includes 28 dance wrappers (two u
 - Previous 29-DOF policies are historical experimental assets, **not compatible drop-in models** for this robot.
 
 ## Where to start
+
+- **[Latest project update](docs/PROJECT_UPDATE_2026-12-13.md)** — successful demos and the next development phase.
+- **[Gantry harness concept](docs/GANTRY_HARNESS_CONCEPT.md)** — the proposed testing frame, its goals and open design decisions.
 
 - **[docs/TESTED_STATUS.md](docs/TESTED_STATUS.md)** — latest consolidated test history, qualification limits and December 13 check results.
 - **[presentation/README.md](presentation/README.md)** — demo downloads and presenting/upload notes.

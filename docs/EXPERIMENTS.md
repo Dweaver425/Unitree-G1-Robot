@@ -19,6 +19,12 @@ Distinguish *user-observed data*, *calculated/derived data*, and *proposed comma
 | 2026-10-19 | `single_ladies_smoke_wandb` | 512-env PPO smoke | 124-D actor, 23 output actions; stopped at `wandb.Settings(start_method='thread')` before first training step | FAILED: logger |
 | Pending | `single_ladies_smoke_tensorboard` | 512-env PPO smoke | Proposed 100 iterations, save interval 50, `--agent.logger tensorboard` | NOT YET RUN/CONFIRMED |
 
+## Technology demo milestone — reported December 13, 2026
+
+Dylan reports multiple completed technology demos that went extremely well. This records a qualitative project-owner observation. Exact event dates, venues and per-policy performance measurements were not supplied. The [sharing PowerPoint](../presentation/G1_Technology_Demo_Dance_Share.pptx) is available in the repository.
+
+The next phase is dance development and a larger gantry-style harness intended to allow more movement while catching falls to reduce robot damage. See the [project update](PROJECT_UPDATE_2026-12-13.md) and [roadmap](ROADMAP.md). The proposed harness has not been built or validated in this record.
+
 ## Simulation tests verified on 2026-10-20
 
 Salsa short (15 s, 750 samples) and full (35.8333 s, 1791 samples) runs completed

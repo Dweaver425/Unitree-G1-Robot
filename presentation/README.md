@@ -1,5 +1,7 @@
 # Demo presentation
 
+**Latest update, December 13, 2026:** Dylan reports that multiple technology demos went extremely well. The next phase is dance development and a larger gantry-style harness for supported testing. Read the [project update](../docs/PROJECT_UPDATE_2026-12-13.md) and [roadmap](../docs/ROADMAP.md).
+
 | File | Use |
 | --- | --- |
 | [Sharing deck](G1_Technology_Demo_Dance_Share.pptx) | About 7.6 MB. Five editable slides with both embedded videos re-encoded to 960-pixel width. Try this copy for chat uploads. |
@@ -16,7 +18,7 @@ The original contains approximately 52.7 MB of MP4 payloads. The sharing copy ke
 
 Select the main `.pptx` file when uploading. A file whose name starts with `~$` is an Office lock file, often only a few hundred bytes, and is not a presentation. PowerPoint normally removes it after closing the deck. It is excluded from this repository.
 
-No chat upload was attempted by this update, so the specific chat's file-type or size limit remains unverified. If the smaller copy still fails, the exact upload error is needed to distinguish a size limit from a file-type or application issue.
+The smaller sharing copy uploaded successfully to the project chat on December 13. It is the primary presentation download. The original was removed from the local working presentation folder at Dylan's request; the repository retains its previously published copy for reference.
 
 ## Presenting the demo
 
