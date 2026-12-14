@@ -1,6 +1,6 @@
 # Tested project status
 
-I refreshed my documentation on December 13, 2026 after delivering multiple technology demos that went extremely well. My latest detailed controller/hardware handoff remains November 23, and my offline training stop record is November 26. I keep these workstreams separate. I have not connected to the robot, issued motor commands, started training or rehearsed hardware as part of this documentation update.
+**Updated December 13, 2026.** My latest [demo update](PROJECT_UPDATE_2026-12-13.md) covers the presentations. The most recent controller handoff is from November 23, and the training queue stopped November 26. This review was offline. It involved no robot connection, motor commands, training or hardware rehearsal.
 
 ## My current cross-environment audit
 

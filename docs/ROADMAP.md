@@ -1,50 +1,48 @@
 # Development roadmap
 
-I updated this roadmap on December 13, 2026 after delivering multiple technology demos that went extremely well. I am now focusing on developing dances and building a larger gantry-style harness for more flexible supported testing.
-
-I verified my actual Windows/WSL/RTX 5090 layout and current offline test results in my [workspace map](WORKSPACE_MAP.md). My Mac workspace is the Shared Documents project folder, accessible here on Windows. I have inspected the shared source files; I have not checked the running Mac environment or its installed packages.
+As of my December 13, 2026 update, I’m working on two things in parallel. New dances need to fit the G1’s controller limits, and the robot needs more room to move under support.
 
 ## Completed milestones
 
-- [x] I delivered technology demos that went extremely well.
-- [x] I published the demo PowerPoint, including a smaller sharing copy with both videos.
-- [x] I consolidated the available test history, measured results and known limitations in the [tested-status report](TESTED_STATUS.md).
+- [x] Delivered several technology demos.
+- [x] Published the [presentation](../presentation/README.md) in two sizes, both with embedded videos.
+- [x] Collected measurements, failed tests and qualification limits in the [test report](TESTED_STATUS.md). The [workspace map](WORKSPACE_MAP.md) covers the development environments and offline checks.
 
-I use these checkmarks to track my project milestones. I qualify each policy against its exact controller and test results.
+## 1. Develop dances for the 23-joint controller
 
-## 1. Develop dances for the 23-DOF robot
+The November 26 training queue remains stopped. None of the opening segments qualified for hardware testing. For each new dance, my checklist is the same.
 
-- [ ] I will select the next dance references and define the intended motion and evaluation goals.
-- [ ] I will confirm provenance, joint mapping and compatibility with the 23-DOF controller.
-- [ ] I will develop or train the required policies and preserve the configurations/checkpoints.
-- [ ] I will evaluate complete motions in simulation, including entry, exit and controller limits.
-- [ ] I will record supported hardware trials and compare actual behavior with the reference.
-- [ ] I will update the motion catalogue and test history for each completed attempt.
-
-A successful nominal simulation does not replace deployment-limited evaluation or a reviewed hardware result. My earlier custom training queue stopped on November 26 with zero qualified commissioning prefixes. I am documenting my plans here without restarting that queue.
+- [ ] Choose a reference and define what a successful performance looks like.
+- [ ] Verify the source, joint mapping and controller compatibility.
+- [ ] Train or adapt the policy and save the configuration and checkpoints.
+- [ ] Test the entire motion in simulation, including the entry and exit, with deployment limits applied.
+- [ ] Compare reviewed, supported hardware trials with the reference.
+- [ ] Add each attempt to the motion catalog and test history.
 
 ## 2. Design and build the gantry harness
 
-- [ ] I will define the test-area size, travel, clearance and intended fall-support behavior.
-- [ ] I will select the support/carriage approach and document how it will follow the robot.
-- [ ] I will resolve frame, attachment and fall-arrest design requirements.
-- [ ] I will build the frame and harness system.
-- [ ] I will verify the support/catch behavior before relying on it during dance testing.
-- [ ] I will document recovery, inspection and trial-record procedures.
+I’m picturing a moving overhead carriage like the one on a large 3D printer. The [concept note](GANTRY_HARNESS_CONCEPT.md) explains what still needs testing.
 
-I picture a giant 3D-printer-style gantry carrying my robot's support connection. I want it to allow more movement and catch falls to reduce damage. I still need to build and validate it; I outline the plan in my [concept note](GANTRY_HARNESS_CONCEPT.md).
+- [ ] Define the test area, travel, clearance and fall scenarios.
+- [ ] Choose how the carriage follows the robot.
+- [ ] Resolve frame, attachment and fall-arrest requirements.
+- [ ] Build the frame and harness.
+- [ ] Verify support and catch behavior before relying on either during a dance.
+- [ ] Document inspections, recovery and trial records.
 
-## 3. Integrate the next supported test workflow
+## 3. Test the two together
 
-- [ ] I will establish the usable motion envelope of the completed support system.
-- [ ] I will recheck control ownership, dance completion, stopping and app-control recovery.
-- [ ] I will begin with reviewed motions within that envelope and record when support carries load.
-- [ ] I will preserve each attempt's results, including failed trials, and publish the reviewed summary.
+The November 23 records still require harness support and a reboot between dances. Those limits stay in place until the controller can reliably return control to the operator.
 
-My November 23 stable-build records require harness support and reboot recovery between dances. I will retain those limits until I have newer controller recovery evidence.
+- [ ] Measure the usable movement area under support.
+- [ ] Recheck control ownership, dance completion, stopping and recovery through the app.
+- [ ] Start with reviewed motions inside the tested area and record when the harness carries weight.
+- [ ] Save every attempt, including failures, and publish a reviewed summary.
 
-## Continuing research gates
+## What counts as ready
 
-I still need to verify reference feasibility, exact observation/action semantics, export parity and deployment-limited simulation for new policies. For hardware trials, I also need an operator, suitable support and verified stop/recovery procedures. I document these requirements in [physical testing](PHYSICAL_TESTING.md), [safety and data](SAFETY_AND_DATA.md), and the [test report](TESTED_STATUS.md).
+Before a hardware trial, I need a feasible reference, verified observation and action definitions, matching behavior after export and a successful simulation under deployment limits. Physical tests also require an operator, suitable support and verified stop and recovery procedures.
 
-My earlier W&B blocker described October work. I have since progressed to training and nominal evaluation. I preserve my earlier milestones and unsuccessful attempts in the [experiment ledger](EXPERIMENTS.md) and [historical handoff](../HANDOFF.md).
+[Physical testing](PHYSICAL_TESTING.md) · [Safety and data](SAFETY_AND_DATA.md)
+
+The October issue with Weights & Biases predates the later training and nominal simulation runs. The [experiment log](EXPERIMENTS.md) and [historical handoff](../HANDOFF.md) preserve that history.

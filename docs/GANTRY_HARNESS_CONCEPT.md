@@ -1,14 +1,10 @@
 # Gantry harness concept
 
-I recorded this proposed development on December 13, 2026. I am documenting my goals and open design decisions before completing or testing the system.
+**December 13, 2026 · Proposed design.** The gantry hasn’t been built or tested.
 
-## Goal
+The [lab dance clip](../presentation/videos/IMG_0215.MP4) shows my current overhead harness. I want the G1 to have more room to travel during a dance. A moving carriage, like the one on a large 3D printer, could carry the support point across the test area. The open question is whether it can catch a fall without pulling the robot off balance during normal movement.
 
-I want to build a large gantry-style harness for my Unitree G1, inspired by the frame and moving carriage of a giant 3D printer. I want my robot to move around a larger test area with support available above it. If it loses balance during dance development, my goal is for the system to catch the fall and reduce the risk of damage.
-
-I show my existing overhead support setup in my [lab dance clip](../presentation/videos/IMG_0215.MP4). I want my proposed gantry to give me a larger useful movement area than that current setup.
-
-## What I want the system to do
+## What the tests need to show
 
 | Need | Intended outcome | Evidence still needed |
 | --- | --- | --- |
@@ -25,21 +21,21 @@ I show my existing overhead support setup in my [lab dance clip](../presentation
 - Harness attachment, tether routing and allowable movement, including turns.
 - Loads from normal support and fall arrest, frame anchoring and energy management.
 - How support behavior interacts with a robot stop or loss of power.
-- How I will record support contact and distinguish assisted motion from independent balance.
+- How to tell when the harness carries weight and when the robot balances independently.
 
-I need to resolve these questions during design. I have not selected motor sizes, load ratings, structural dimensions or approved attachment points.
+Motor sizes, load ratings, structural dimensions and attachment points remain open.
 
 ## Planned development sequence
 
-1. I will define the intended robot motions, workspace and fall scenarios.
-2. I will develop the frame/support concept and document its design assumptions and limits.
-3. I will build and verify the support system through a staged validation plan before relying on it for robot trials.
-4. I will record initial supported trials and refine the design using the observed movement and catch behavior.
+1. Define the motions, workspace and possible falls.
+2. Document the frame and support design, assumptions and limits.
+3. Build the system and verify its behavior in stages before relying on it during robot trials.
+4. Record the first supported trials and use the results to refine the design.
 
-I will track frame completion and verified fall support as separate milestones. I will record construction and test evidence before treating the system as ready.
+Finishing the frame and verifying fall support are separate milestones. I need construction records and test evidence for both.
 
-## Relationship to dance development
+## How I’ll report a dance
 
-I intend the gantry to make my supported experiments more flexible. I will record when the harness bears load or changes my robot's movement. I will distinguish assisted dance completion from independent balance.
+A completed routine tells me only part of the story. Each trial record needs to show when the harness carried weight or changed the robot’s movement. That’s how I’ll distinguish assisted completion from independent balance.
 
-I introduced this idea in my [December 13 project update](PROJECT_UPDATE_2026-12-13.md). I track the next steps in my [roadmap](ROADMAP.md) and the results in my [tested status](TESTED_STATUS.md).
+[December 13 update](PROJECT_UPDATE_2026-12-13.md) · [Roadmap](ROADMAP.md) · [Test results](TESTED_STATUS.md)
